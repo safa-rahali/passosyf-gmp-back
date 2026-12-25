@@ -1,4 +1,4 @@
-package com.xtensus.passosyf.gmp.appelsoffres.domain;
+package com.xtensus.passosyf.gmp.shared.montant;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;

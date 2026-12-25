@@ -1,8 +1,7 @@
-package com.xtensus.passosyf.gmp.appelsoffres;
+package com.xtensus.passosyf.gmp.shared.montant;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import com.xtensus.passosyf.gmp.appelsoffres.domain.Montants;
 import java.math.BigDecimal;
 import org.junit.jupiter.api.Test;
 

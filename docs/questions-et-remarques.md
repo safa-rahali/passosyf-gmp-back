@@ -21,6 +21,9 @@ Liste unique, à traiter une fois tous les lots réalisés (consigne du 25/12/20
 | Q10 | Suppression au premier état et sans élément lié, sinon annulation motivée | 3 |
 | Q12 | Note technique minimale de 70 %, modifiable par lot | 3 |
 | Q30 | Dinars à trois décimales, calcul exact par le serveur | 3 |
+| Q11 | Ordre administratif, technique, financier par défaut ; choix à l'ouverture de chaque AO | 5 |
+| Q13, Q14 | Montant strictement positif sans plafond, TVA à 0 % acceptée | 5 |
+| Q15 | Offre TTC la plus basse ; à égalité, choix motivé de la commission | 5 |
 | Q32 | Anciens documents Alfresco listés sans téléchargement | 3 |
 | Q31 | Ni sauvegarde ni restauration depuis l'application, comptes dans Keycloak | 0, 1 |
 
@@ -46,6 +49,12 @@ Liste unique, à traiter une fois tous les lots réalisés (consigne du 25/12/20
 | N16 | Une plainte sans appel d'offres n'a pas de périmètre. Qui la traite ? | L'administrateur seul. | 4 |
 | N17 | L'objet des e-mails est limité à 20 caractères par l'ancienne table. L'allonger ? | Oui, à 100, par script, si le dump confirme cette longueur. | 4 |
 | N18 | Comment e-Procurement dépose-t-il ses demandes ? | Par la base partagée comme avant, puis par une API dédiée à définir ensemble. | 4 |
+| N19 | Interdire l'ouverture avant la date de la séance ? | Non : un avertissement s'affiche. | 5 |
+| N20 | Le modèle prévoit un ordre où technique et financier se suivent librement (A_TF), que l'ancien code ne traitait pas. Faut-il l'ajouter ? | Non : deux ordres seulement. | 5 |
+| N21 | Peut-on corriger une étape déjà validée ? | Non, comme avant. | 5 |
+| N22 | Quel état donner à un AO dont tous les lots sont infructueux ? | L'état ne change pas, comme avant ; l'écran affiche « Terminé » et « Infructueux ». | 5 |
+| N23 | Relancer par e-mail les fournisseurs dont une pièce manque ? L'ancien modèle `relance_document_manquant` existe. | Pas à ce stade : prévu avec les lettres du lot 10. | 5 |
+| N24 | Qui saisit le dépouillement ? | Les membres de la commission de l'AO et l'administrateur. | 5 |
 
 ## À vérifier sur le dump
 
@@ -55,3 +64,4 @@ Liste unique, à traiter une fois tous les lots réalisés (consigne du 25/12/20
 - Montants : le mapping les déclare en `float`, soit environ 7 chiffres significatifs. Si c'est aussi le type en base, les millimes se perdent au-delà d'environ 16 000 dinars. Proposition : conversion en `DECIMAL(18,3)` avec script et retour arrière, après accord.
 - Identifiants 1 à 4 des types de cahier, et sens des types de critère 2 et 3 (technique ou financier).
 - Identifiants des types de marché : identiques à ceux de PPM ?
+- Libellés des 11 états secondaires du dépouillement, et numérotation automatique de `detailfinancier`.

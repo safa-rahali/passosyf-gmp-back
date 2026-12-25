@@ -2,7 +2,7 @@ package com.xtensus.passosyf.gmp.appelsoffres.application;
 
 import com.xtensus.passosyf.gmp.appelsoffres.domain.AppelOffres;
 import com.xtensus.passosyf.gmp.appelsoffres.domain.Lot;
-import com.xtensus.passosyf.gmp.appelsoffres.domain.Montants;
+import com.xtensus.passosyf.gmp.shared.montant.Montants;
 import com.xtensus.passosyf.gmp.appelsoffres.domain.Phase;
 import com.xtensus.passosyf.gmp.appelsoffres.domain.SaisieLot;
 import com.xtensus.passosyf.gmp.appelsoffres.domain.SaisiePhase;

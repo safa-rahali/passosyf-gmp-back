@@ -11,7 +11,8 @@ INSERT INTO gmp_dossier_ppm (id, code, reference, libelle, autorite_id, type_mar
   (4, 'D4', 'PPM-2026-004', 'Études de sol (exemple)', 76, 3, 'Consultation', 82, '2026-01-10', '2026-02-01', '2026-06-01'),
   (5, 'D5', 'PPM-2026-005', 'Dossier non validé (exemple)', 75, 1, 'Consultation', 81, '2026-01-10', '2026-02-01', '2026-06-01'),
   (6, 'D6', 'PPM-2020-006', 'Dossier ancien (exemple)', 75, 1, 'Consultation', 82, '2020-06-10', '2020-07-01', '2020-10-01'),
-  (7, 'D7', 'PPM-2026-007', 'Entretien des routes (exemple)', 75, 1, 'Appel d''offres ouvert', 82, '2026-01-10', '2026-02-01', '2026-06-01');
+  (7, 'D7', 'PPM-2026-007', 'Entretien des routes (exemple)', 75, 1, 'Appel d''offres ouvert', 82, '2026-01-10', '2026-02-01', '2026-06-01'),
+  (8, 'D8', 'PPM-2026-008', 'Construction de deux écoles (exemple)', 75, 1, 'Appel d''offres ouvert', 82, '2026-01-10', '2026-02-01', '2026-06-01');
 
 -- Un appel d'offres publié, avec les échanges que les fournisseurs créent depuis leur portail.
 INSERT INTO appeloffres (appeloffresId, appelOffreCode, appelOffreIntitule, appelOffreObjet, natureId, modeReglementId, appelOffrePrixDoc,
@@ -30,3 +31,32 @@ INSERT INTO plainte (plainteId, plainteObjet, plainteDescription, plainteDate, p
   (1, 'Délai trop court', 'Le délai de remise est trop court.', '2026-11-20 11:00:00', 900, 1, 1, 90);
 INSERT INTO historiqueplainte (historiquePlainteMessage, historiquePlainteOperation, historiquePlainteDate, plainteId, etatId) VALUES
   ('Le délai de remise est trop court.', 0, '2026-11-20', 1, 90);
+
+-- Un appel d'offres prêt à dépouiller : deux lots, trois fournisseurs, dont un a déposé des pièces sur le portail.
+INSERT INTO cahierchargesgeneral (cahierChargesGeneralReference, cahierChargesGeneralCode, cahierChargesGeneralLibelle) VALUES
+  (901, 'CC-EX-901', 'Cahier des charges (exemple)');
+INSERT INTO cahierclausesadministratives (cahierClausesAdministrativesReference, cahierChargesGeneralReference, typeCahierDesChargesId) VALUES (901, 901, 1);
+INSERT INTO cahierclausesfinancieresettechniques (cahierClausesFinancieresEtTechniquesReference, cahierChargesGeneralReference, typeCahierDesChargesId) VALUES (901, 901, 3);
+INSERT INTO criterecahierclausesadministratives (critereId, cahierClausesAdministrativesReference, Critere_typeElimination) VALUES (1, 901, 1);
+INSERT INTO criterecahierclausefintech (critereId, cahierClausesFinancieresEtTechniquesReference, Critere_noteBareme) VALUES (2, 901, 40), (3, 901, 60);
+INSERT INTO appeloffres (appeloffresId, appelOffreCode, appelOffreIntitule, appelOffreObjet, natureId, modeReglementId, appelOffrePrixDoc,
+    appelOffreNbrLots, appelOffreCoutEstime, appelOffreDatePublication, appelOffreDateLimiteRetrait, appelOffreDateLimiteRemise,
+    appelOffreDateSeanceOuverturePlis, realisationId, etatId, appelOffreEtatPrincipale, cahierChargesGeneralReference) VALUES
+  (901, 'AO-EX-901', 'Construction de deux écoles (exemple)', 'Construction de deux écoles', 1, 1, 50, 2, 3000000, '2026-10-01',
+   '2026-11-01', '2026-12-01', '2026-12-02', 8, 3, 1, 901);
+INSERT INTO commissionappeloffre (commissionReference, appelOffreReference) VALUES (1, 901);
+INSERT INTO appeloffresoumissionnaire (appelOffreReference, soumissionnaireReference) VALUES (901, 1), (901, 2), (901, 3);
+INSERT INTO lot (lotReference, appelOffreReference, lotNumOrdre, lotType, lotEtatFinancier, lotEtatTechnique, etatId, lotCode, lotLibelle,
+    lotObjet, secteurActiviteeId, lotNombrePhases, lotDureeExecution, lotMontantHT, tauxTVAId, lotMontantTTC, lotPourcenntageNoteTechnique) VALUES
+  (901, 901, 1, 'Lot', 'A faire', 'A faire', 10, 'LOT-EX-1', 'École A', 'École A', 1, 2, 180, 2000000, 4, 2380000, 70),
+  (902, 901, 2, 'Lot', 'A faire', 'A faire', 10, 'LOT-EX-2', 'École B', 'École B', 1, 1, 120, 1000000, 4, 1190000, 70);
+INSERT INTO phase (phaseReference, appelOffreReference, lotReference, phaseNumOrdre, etatId, phaseCode, phaseLibelle, phaseObjet,
+    phaseMontantHT, tauxTVAId, phaseMontantTTC) VALUES
+  (901, 901, 901, 1, 16, 'A-1', 'Gros œuvre', 'Gros œuvre', 1500000, 4, 1785000), (902, 901, 901, 2, 16, 'A-2', 'Finitions', 'Finitions', 500000, 4, 595000),
+  (903, 901, 902, 1, 16, 'B-1', 'Travaux', 'Travaux', 1000000, 4, 1190000);
+INSERT INTO soumissiondocumenttype (soumissionDocumentTypeReference, soumissionDocumentTypeLibelle) VALUES (1, 'Administratif'), (2, 'Technique'), (3, 'Financier');
+INSERT INTO soumission (soumissionReference, appelOffreReference, soumissionnaireReference, etatId, soumissionRefLot, soumissionCommentaire) VALUES
+  (901, 901, 1, 48, 0, 'Soumission déposée sur le portail');
+INSERT INTO soumissiondocument (soumissionReference, soumissionDocumentTypeReference, soumissionDocumentNom, soumissionDocumentObjet, soumissionDocumentDateInsertion) VALUES
+  (901, 1, 'Attestation fiscale', 'Dossier administratif', '2026-11-28 10:00:00'), (901, 2, 'Méthodologie', 'Offre technique', '2026-11-28 10:05:00'),
+  (901, 3, 'Bordereau des prix', 'Offre financière', '2026-11-28 10:10:00');
