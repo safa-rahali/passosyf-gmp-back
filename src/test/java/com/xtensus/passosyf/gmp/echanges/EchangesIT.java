@@ -109,8 +109,8 @@ class EchangesIT extends ApiIT {
     void lAvisEtLeCompteSontNotifies() throws Exception {
         String ao = "/api/v1/appels-offres/900";
         appeler(Roles.ADMIN, PUT, ao + "/avis", "{\"avis\":\"Avis\"}").andExpect(status().isOk());
-        // Les trois fournisseurs du type de marché du dossier, invités ou non.
-        assertThat(envois()).hasSize(3);
+        // Les fournisseurs du type de marché du dossier, invités ou non ; d'autres tests peuvent en ajouter.
+        assertThat(envois()).contains("contact@alpha.exemple.test", "contact@beta.exemple.test", "contact@gamma.exemple.test");
         assertThat(jdbc.sql("SELECT MIN(message) FROM gmp_notification_envoi").query(String.class).single())
                 .contains("https://portail.exemple.test/index.php?id=102&amp;ao=900").contains("10/01/2027");
         jdbc.sql("DELETE FROM gmp_notification_envoi").update();
