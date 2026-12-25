@@ -42,7 +42,7 @@ public class AppelOffresJdbc {
                               MIN(t.saisies = COALESCE(t.lotNombrePhases, 0)) AS completes
                        FROM (SELECT lot.appelOffreReference, lot.lotNombrePhases,
                                     (SELECT COUNT(*) FROM phase p WHERE p.lotReference = lot.lotReference) AS saisies
-                             FROM lot) t
+                             FROM lot WHERE COALESCE(lot.lotType, '') <> 'Avenant') t
                        GROUP BY t.appelOffreReference) l ON l.appelOffreReference = a.appeloffresId\s""";
 
     private final JdbcClient jdbc;

@@ -33,13 +33,14 @@ public class LotJdbc {
 
     private final JdbcClient jdbc;
 
+    /** Sans les avenants : l'ancienne application les range parmi les lots, mais ils appartiennent au contrat. */
     public List<Lot> lots(int appelOffresId) {
-        return jdbc.sql(LOT + "WHERE l.appelOffreReference = :id ORDER BY l.lotNumOrdre, l.lotReference").param("id", appelOffresId)
+        return jdbc.sql(LOT + "WHERE l.appelOffreReference = :id AND COALESCE(l.lotType, '') <> 'Avenant' ORDER BY l.lotNumOrdre, l.lotReference").param("id", appelOffresId)
                 .query(Lot.class).list();
     }
 
     public Optional<Lot> lot(int id) {
-        return jdbc.sql(LOT + "WHERE l.lotReference = :id").param("id", id).query(Lot.class).optional();
+        return jdbc.sql(LOT + "WHERE l.lotReference = :id AND COALESCE(l.lotType, '') <> 'Avenant'").param("id", id).query(Lot.class).optional();
     }
 
     public boolean codeUtilise(String code, int saufId) {

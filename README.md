@@ -20,6 +20,7 @@ Le front Angular se trouve dans le dépôt `passosyf-gmp-front`.
 - Lot 4 (échanges, notifications) : [`docs/lot-4-echanges-notifications.md`](docs/lot-4-echanges-notifications.md)
 - Lot 5 (dépouillement) : [`docs/lot-5-depouillement.md`](docs/lot-5-depouillement.md)
 - Lot 6 (contrats) : [`docs/lot-6-contrats.md`](docs/lot-6-contrats.md)
+- Lot 7 (exécution) : [`docs/lot-7-execution.md`](docs/lot-7-execution.md)
 - Questions et remarques à traiter : [`docs/questions-et-remarques.md`](docs/questions-et-remarques.md)
 - Recette : [`docs/deploiement-recette.md`](docs/deploiement-recette.md)
 
@@ -38,6 +39,7 @@ Le front Angular se trouve dans le dépôt `passosyf-gmp-front`.
 | `echanges` | Clarifications, correspondances, plaintes | `appelsoffres`, `fournisseurs`, `documents` et leurs bases |
 | `depouillement` | Examen des soumissions, attribution des lots | `appelsoffres`, `fournisseurs`, `commissions` et leurs bases |
 | `contrats` | Contrats, résiliation, annonce de l'attribution | `depouillement`, `appelsoffres`, `fournisseurs`, `documents` et leurs bases |
+| `execution` | Ordres de service, fiches de suivi, phases, avenants | `contrats`, `appelsoffres`, `documents` et leurs bases |
 | `notifications` | E-mails aux fournisseurs | `appelsoffres`, `echanges`, `contrats`, `fournisseurs` et leurs bases |
 
 ## Démarrer en local

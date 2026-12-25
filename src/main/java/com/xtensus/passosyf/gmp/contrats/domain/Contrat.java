@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
  * @param notifieLe     annonce de l'attribution par la nouvelle application
  */
 public record Contrat(int id, String code, String libelle, String objet, int appelOffresId, String appelOffresCode, String appelOffresIntitule,
-                      Integer fournisseurId, int etatId, String etat, LocalDate dateSignature, LocalDate dateCreation, int nombreLots,
+                      Integer fournisseurId, int etatId, int etatOrdre, String etat, LocalDate dateSignature, LocalDate dateCreation, int nombreLots,
                       BigDecimal montantHt, BigDecimal montantTtc, String motifResiliation, LocalDate dateResiliation,
                       String objetResiliation, LocalDateTime notifieLe) {
 }

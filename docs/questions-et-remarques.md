@@ -25,6 +25,7 @@ Liste unique, à traiter une fois tous les lots réalisés (consigne du 25/12/20
 | Q13, Q14 | Montant strictement positif sans plafond, TVA à 0 % acceptée | 5 |
 | Q15 | Offre TTC la plus basse ; à égalité, choix motivé de la commission | 5 |
 | Q16 | Code de contrat unique, garanti par le serveur ; les doublons hérités ne sont pas modifiés | 6 |
+| Q19, Q20 | Avenants numérotés, plafond cumulé sur le montant HT initial du contrat | 7 |
 | Q32 | Anciens documents Alfresco listés sans téléchargement | 3 |
 | Q31 | Ni sauvegarde ni restauration depuis l'application, comptes dans Keycloak | 0, 1 |
 
@@ -61,6 +62,10 @@ Liste unique, à traiter une fois tous les lots réalisés (consigne du 25/12/20
 | N27 | Après une résiliation, peut-on conclure un nouveau contrat sur les mêmes lots ? | Non, comme avant : les lots restent liés au contrat résilié. | 6 |
 | N28 | L'annonce de l'attribution doit-elle partir seule à la création du contrat ? | Non, comme avant : un bouton l'envoie. | 6 |
 | N29 | Un fournisseur qui a gagné un autre lot recevait aussi l'e-mail « non attribué ». | Corrigé : seuls les invités sans aucun lot le reçoivent. | 6 |
+| N30 | D'où vient la durée prévue d'une phase ? L'ancien code la lit sans jamais l'écrire. | Durée du lot s'il n'a qu'une phase, sinon saisie pendant le suivi ; exigée à la validation. | 7 |
+| N31 | L'ordre de service exigeait une caution exactement égale au taux. Accepter une caution supérieure ? | Oui : au moins le montant exigé, à la précision des anciennes colonnes près. | 7 |
+| N32 | Un ordre de service peut-il prendre effet dans le futur ? | Oui ; la date d'édition, elle, ne peut pas être future. | 7 |
+| N33 | Jusqu'à quand peut-on ajouter un avenant ? L'ancien code ne posait pas de limite. | Jusqu'à la réception provisoire du contrat. | 7 |
 
 ## À vérifier sur le dump
 
@@ -73,3 +78,4 @@ Liste unique, à traiter une fois tous les lots réalisés (consigne du 25/12/20
 - Libellés des 11 états secondaires du dépouillement, et numérotation automatique de `detailfinancier`.
 - Codes de contrat en double : `SELECT TRIM(marcheContratCode), COUNT(*) FROM marche GROUP BY 1 HAVING COUNT(*) > 1`.
 - Montants attribués des contrats de plusieurs lots : l'ancien calcul ajoutait à chaque lot le total des lots précédents. Les contrats existants sont à contrôler (voir `docs/lot-6-contrats.md`).
+- Durée prévue des phases (`phaseDureeExecution`) : remplie ou non dans la base réelle ?

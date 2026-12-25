@@ -15,7 +15,12 @@ public record Rattachement(Type type, int id) {
         CLARIFICATION("correspondanceClrHisId", 5, "Clarification"),
         PLAINTE("documentPlainteId", 4, "Plainte"),
         CORRESPONDANCE("correspondanceClrHisId", 6, "Correspondance"),
-        MARCHE("Marche");
+        MARCHE("Marche"),
+        AVENANT("Avenant"),
+        ORDRE_SERVICE("OrdreService"),
+        FICHE_SUIVI("FicheSuivi"),
+        // Procès-verbal de validation de la phase.
+        PHASE("Phase");
 
         private final String colonne;
         private final Integer categorieId;

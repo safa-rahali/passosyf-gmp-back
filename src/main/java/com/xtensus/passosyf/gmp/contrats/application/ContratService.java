@@ -38,7 +38,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class ContratService {
 
     /** Identifiant écrit dans l'ancien code. */
-    private static final int ETAT_RESILIE = 28;
+    static final int ETAT_RESILIE = 28;
 
     private final ContratJdbc contrats;
     private final AppelsOffres appelsOffres;
@@ -86,8 +86,12 @@ public class ContratService {
         Map<Integer, MontantLot> montants = contrats.montants(id).stream().collect(Collectors.toMap(MontantLot::lotId, m -> m));
         List<LotContrat> lots = lots(c).stream().map(l -> new LotContrat(l.id(), l.code(), l.libelle(), l.garantieJours(),
                 montants.get(l.id()).montantHt(), montants.get(l.id()).montantTtc())).toList();
-        String titulaire = c.fournisseurId() == null ? null : resumes(List.of(c.fournisseurId())).get(c.fournisseurId()).raisonSociale();
-        return new Fiche(c, titulaire, lots, signe(c), signe(c) && !contrats.aDesElementsLies(id));
+        return new Fiche(c, titulaire(c), lots, signe(c), signe(c) && !contrats.aDesElementsLies(id));
+    }
+
+    Ligne ligne(int id) {
+        Contrat c = lire(id);
+        return new Ligne(c, titulaire(c));
     }
 
     public List<AConclure> aConclure() {
@@ -182,6 +186,10 @@ public class ContratService {
         Contrat c = contrats.trouver(id).orElseThrow(Erreurs.INTROUVABLE::erreur);
         Erreurs.INTROUVABLE.si(!appelsOffres.accessibles().contains(c.appelOffresId()));
         return c;
+    }
+
+    private String titulaire(Contrat c) {
+        return c.fournisseurId() == null ? null : resumes(List.of(c.fournisseurId())).get(c.fournisseurId()).raisonSociale();
     }
 
     private Contrat contratSigne(int id) {

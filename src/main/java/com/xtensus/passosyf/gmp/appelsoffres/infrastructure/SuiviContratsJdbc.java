@@ -19,7 +19,8 @@ public class SuiviContratsJdbc {
         return jdbc.sql("""
                         SELECT lotReference AS id, lotCode AS code, lotLibelle AS libelle, marcheReference AS marcheId,
                                contratDureeGarantie AS garantieJours
-                        FROM lot WHERE appelOffreReference = :id ORDER BY lotNumOrdre, lotReference""")
+                        FROM lot WHERE appelOffreReference = :id AND COALESCE(lotType, '') <> 'Avenant'
+                        ORDER BY lotNumOrdre, lotReference""")
                 .param("id", appelOffresId).query(LotDepouille.class).list();
     }
 

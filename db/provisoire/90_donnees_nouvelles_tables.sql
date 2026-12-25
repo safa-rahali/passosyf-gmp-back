@@ -70,6 +70,9 @@ INSERT INTO appeloffres (appeloffresId, appelOffreCode, appelOffreIntitule, appe
     appelOffreDateSeanceOuverturePlis, realisationId, etatId, appelOffreEtatPrincipale, cahierChargesGeneralReference) VALUES
   (902, 'AO-EX-902', 'Équipement de trois lycées (exemple)', 'Équipement de trois lycées', 1, 1, 50, 3, 40000000, '2026-03-01',
    '2026-04-01', '2026-05-01', '2026-05-02', 9, 8, 5, 901);
+INSERT INTO variablesappeloffres (appelOffresId, variablesAppelOffresLibelle, variablesAppelOffresValeur, variablesAppelOffresSymbole,
+    variablesAppelOffresContenu, variablesAppelOffresOrdre)
+  SELECT 902, variablesLibelle, variablesValeur, variablesSymbole, variablesContenu, variablesOrdre FROM variablestemplate;
 INSERT INTO commissionappeloffre (commissionReference, appelOffreReference) VALUES (1, 902);
 INSERT INTO appeloffresoumissionnaire (appelOffreReference, soumissionnaireReference) VALUES (902, 1), (902, 2), (902, 3);
 INSERT INTO lot (lotReference, appelOffreReference, lotNumOrdre, lotType, lotEtatFinancier, lotEtatTechnique, etatId, lotCode, lotLibelle,

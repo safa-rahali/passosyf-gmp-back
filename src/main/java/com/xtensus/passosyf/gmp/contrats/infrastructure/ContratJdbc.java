@@ -1,5 +1,6 @@
 package com.xtensus.passosyf.gmp.contrats.infrastructure;
 
+import com.xtensus.passosyf.gmp.contrats.Marches;
 import com.xtensus.passosyf.gmp.contrats.domain.Contrat;
 import com.xtensus.passosyf.gmp.depouillement.Attributions.PhaseAttribuee;
 import java.math.BigDecimal;
@@ -24,7 +25,7 @@ public class ContratJdbc {
                    COALESCE(g.fournisseur_id, (SELECT MIN(s.soumissionnaireReference) FROM resultat r
                        JOIN soumission s ON s.soumissionReference = r.soumissionReference
                        JOIN lot x ON x.lotReference = r.resultatReferenceLot WHERE x.marcheReference = m.marcheReference)) AS fournisseurId,
-                   m.etatId, e.etatLibelle AS etat, DATE(m.marcheDateSignatureSoumissionnaire) AS dateSignature,
+                   m.etatId, e.etatOrdre, e.etatLibelle AS etat, DATE(m.marcheDateSignatureSoumissionnaire) AS dateSignature,
                    DATE(m.marcheDateInsertionSysteme) AS dateCreation, l.nombreLots,
                    COALESCE(p.ht, CAST(NULLIF(m.marcheMontantHTMarcheAttribue, 0) AS DECIMAL(20, 3))) AS montantHt,
                    COALESCE(p.ttc, CAST(COALESCE(NULLIF(m.marcheMontantTTCMarcheAttribue, 0), m.marcheMontantTTC) AS DECIMAL(20, 3))) AS montantTtc,
@@ -32,7 +33,7 @@ public class ContratJdbc {
                    m.marcheObjetResiliation AS objetResiliation, g.notifie_le AS notifieLe
             FROM marche m
             JOIN (SELECT marcheReference, MIN(appelOffreReference) AS ao, COUNT(*) AS nombreLots FROM lot
-                  WHERE marcheReference IS NOT NULL GROUP BY marcheReference) l ON l.marcheReference = m.marcheReference
+                  WHERE marcheReference IS NOT NULL AND COALESCE(lotType, '') <> 'Avenant' GROUP BY marcheReference) l ON l.marcheReference = m.marcheReference
             JOIN appeloffres a ON a.appeloffresId = l.ao
             JOIN etat e ON e.etatId = m.etatId
             LEFT JOIN motif o ON o.motifId = m.motifId
@@ -61,6 +62,16 @@ public class ContratJdbc {
                         FROM lot l LEFT JOIN (SELECT x.lotReference, SUM(g.montant_ht) AS ht, SUM(g.montant_ttc) AS ttc FROM gmp_marche_phase g
                             JOIN phase x ON x.phaseReference = g.phase_id GROUP BY x.lotReference) p ON p.lotReference = l.lotReference
                         WHERE l.marcheReference = :id""").param("id", marcheId).query(MontantLot.class).list();
+    }
+
+    /** Montants exacts des phases, sans les avenants ; vides pour un contrat hérité. */
+    public List<Marches.MontantPhase> montantsPhases(int marcheId) {
+        return jdbc.sql("SELECT phase_id AS phaseId, montant_ht AS montantHt, montant_ttc AS montantTtc FROM gmp_marche_phase WHERE marche_id = :id")
+                .param("id", marcheId).query(Marches.MontantPhase.class).list();
+    }
+
+    public void changerEtat(int id, int etatId) {
+        jdbc.sql("UPDATE marche SET etatId = :etat WHERE marcheReference = :id").param("etat", etatId).param("id", id).update();
     }
 
     public void verrouiller(int id) {
@@ -126,6 +137,8 @@ public class ContratJdbc {
                             OR EXISTS (SELECT 1 FROM decomptedefinitif WHERE marcheReference = :id)
                             OR EXISTS (SELECT 1 FROM pvmarche WHERE marcheId = :id)
                             OR EXISTS (SELECT 1 FROM avance a JOIN lot l ON l.lotReference = a.lotReference WHERE l.marcheReference = :id)
+                            OR EXISTS (SELECT 1 FROM ordreservice o JOIN lot l ON l.lotReference = o.lotReference WHERE l.marcheReference = :id)
+                            OR EXISTS (SELECT 1 FROM lot WHERE marcheReference = :id AND lotType = 'Avenant')
                             OR EXISTS (SELECT 1 FROM gmp_document_lien k JOIN document d ON d.documentId = k.document_id
                                        WHERE k.type = 'MARCHE' AND k.element_id = :id AND d.documentSupprime = 1)""")
                 .param("id", id).query(Boolean.class).single();
