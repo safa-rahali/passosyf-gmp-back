@@ -7,7 +7,7 @@ Liste unique, à traiter une fois tous les lots réalisés (consigne du 25/12/20
 | Élément | Conséquence tant qu'il manque |
 |---|---|
 | Dump de la base `wwwgmpsppminefid` | Tests sur une base provisoire tirée de l'ancien mapping. Pas de base de référence, de conversion utf8mb4, d'incrément ni de fusion dans `main`. |
-| Dépôt `passosyf-gmp-back` en privé | Le backend des lots suivants n'est pas poussé tant qu'il est public. |
+| Dépôt `passosyf-gmp-back` en privé | Le code et l'audit de l'ancienne application sont lisibles par tous. Branches publiées le 25/12/2026 à la demande de Férid Baklouti. |
 | Cinq taux du décompte (retenues et pénalités) | Le décompte des contrats ne se calcule pas. |
 | Exemples PDF des anciens rapports et lettres | Mise en page de PPM et textes de lettres proposés. |
 
