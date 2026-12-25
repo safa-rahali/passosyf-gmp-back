@@ -1,0 +1,37 @@
+package com.xtensus.passosyf.gmp.documents;
+
+/** Élément auquel un document est joint. */
+public record Rattachement(Type type, int id) {
+
+    /** Une colonne de la table {@code document} par type ; catégorie héritée quand l'ancien code en pose une. */
+    public enum Type {
+        APPEL_OFFRES("documentAppelOffreId", 1, "AppelOffre"),
+        LISTE_ROUGE("documentSoumissionnaireblacklist", null, "ListeRouge"),
+        FOURNISSEUR("documentSoumissionnaire", null, "Fournisseur"),
+        CLARIFICATION("documentAppelOffreClarId", 5, "Clarification"),
+        PLAINTE("documentPlainteId", 4, "Plainte"),
+        CORRESPONDANCE("correspondanceClrHisId", 6, "Correspondance");
+
+        private final String colonne;
+        private final Integer categorieId;
+        private final String dossier;
+
+        Type(String colonne, Integer categorieId, String dossier) {
+            this.colonne = colonne;
+            this.categorieId = categorieId;
+            this.dossier = dossier;
+        }
+
+        public String colonne() {
+            return colonne;
+        }
+
+        public Integer categorieId() {
+            return categorieId;
+        }
+
+        public String dossier() {
+            return dossier;
+        }
+    }
+}

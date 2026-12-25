@@ -32,6 +32,11 @@ final class ErreursParametrage {
                 HttpStatus.CONFLICT);
     }
 
+    static BusinessException regleNonRenseignee(String code) {
+        return new BusinessException("GMP-PARAM-006",
+                "La règle de gestion « " + code + " » n'est pas renseignée dans le paramétrage.", HttpStatus.CONFLICT);
+    }
+
     static BusinessException dejaAffecte() {
         return new BusinessException("GMP-PARAM-005", "Ce critère est déjà affecté à la catégorie.", HttpStatus.CONFLICT);
     }

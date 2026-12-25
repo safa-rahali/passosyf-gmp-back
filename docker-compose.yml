@@ -21,6 +21,8 @@ services:
       - ./db/provisoire/01_schema_mapping.sql:/docker-entrypoint-initdb.d/01_schema_mapping.sql:ro
       - ./db/provisoire/02_donnees_fictives.sql:/docker-entrypoint-initdb.d/02_donnees_fictives.sql:ro
       - ./db/scripts/000_schema_version.sql:/docker-entrypoint-initdb.d/10_000_schema_version.sql:ro
+      - ./db/scripts/001_appels_offres_documents.sql:/docker-entrypoint-initdb.d/10_001_appels_offres_documents.sql:ro
+      - ./db/provisoire/90_donnees_nouvelles_tables.sql:/docker-entrypoint-initdb.d/90_donnees_nouvelles_tables.sql:ro
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p${MYSQL_ROOT_PASSWORD:-root-dev}"]
       interval: 5s
@@ -45,5 +47,48 @@ services:
       - "1025:1025"
       - "8025:8025"
 
+  # Alfresco 26.1 Community, seulement avec : docker compose --profile ged up -d
+  alfresco-db:
+    image: ${POSTGRES_IMAGE:-postgres:16-alpine}
+    profiles: ["ged"]
+    environment:
+      POSTGRES_USER: alfresco
+      POSTGRES_PASSWORD: ${ALFRESCO_DB_PASSWORD:-alfresco-dev}
+      POSTGRES_DB: alfresco
+    volumes:
+      - alfresco-db:/var/lib/postgresql/data
+
+  alfresco:
+    image: ${ALFRESCO_IMAGE:-alfresco/alfresco-content-repository-community:26.1.0}
+    profiles: ["ged"]
+    depends_on: [alfresco-db]
+    environment:
+      # Valeurs publiques du magasin de clés livré dans l'image : développement seulement.
+      JAVA_TOOL_OPTIONS: >-
+        -Dencryption.keystore.type=JCEKS
+        -Dencryption.cipherAlgorithm=DESede/CBC/PKCS5Padding
+        -Dencryption.keyAlgorithm=DESede
+        -Dencryption.keystore.location=/usr/local/tomcat/shared/classes/alfresco/extension/keystore/keystore
+        -Dmetadata-keystore.password=mp6yc0UD9e
+        -Dmetadata-keystore.aliases=metadata
+        -Dmetadata-keystore.metadata.password=oKIWzVdEdA
+        -Dmetadata-keystore.metadata.algorithm=DESede
+      JAVA_OPTS: >-
+        -Ddb.driver=org.postgresql.Driver
+        -Ddb.username=alfresco
+        -Ddb.password=${ALFRESCO_DB_PASSWORD:-alfresco-dev}
+        -Ddb.url=jdbc:postgresql://alfresco-db:5432/alfresco
+        -Dmessaging.subsystem.autoStart=false
+        -Drepo.event2.enabled=false
+        -Dindex.subsystem.name=noindex
+        -Dlocal.transform.service.enabled=false
+        -Xms1g -Xmx2g
+    ports:
+      - "8280:8080"
+    volumes:
+      - alfresco-data:/usr/local/tomcat/alf_data
+
 volumes:
+  alfresco-db:
+  alfresco-data:
   mysql-data:

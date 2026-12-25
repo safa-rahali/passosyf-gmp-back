@@ -20,6 +20,15 @@ INSERT INTO etat (etatId, etatLibelle, etatOrdre, etatcategorieId) VALUES
   (67, 'Actif', 1, 13), (68, 'Inactif', 2, 13), (69, 'Inactif', 1, 14), (71, 'Actif', 2, 14),
   (86, 'État 86', 1, 15), (87, 'État 87', 2, 15);
 
+INSERT INTO etat_principale (etat_principale_id, etat_principale_disgnation, etat_principale_ordre) VALUES
+  (1, 'Avant dépouillement', 1), (2, 'Administratif', 2), (3, 'Financier', 3), (4, 'Technique', 4), (5, 'Validation', 5);
+INSERT INTO etat_secondaire (etat_secondaire_id, etat_secondaire_disgnation, etat_secondaire_ordre) VALUES
+  (1, 'État secondaire 1', 1), (2, 'État secondaire 2', 2), (3, 'État secondaire 3', 3), (4, 'État secondaire 4', 4),
+  (5, 'État secondaire 5', 5), (6, 'État secondaire 6', 6), (7, 'État secondaire 7', 7), (8, 'État secondaire 8', 8),
+  (9, 'État secondaire 9', 9), (10, 'État secondaire 10', 10), (11, 'État secondaire 11', 11);
+INSERT INTO documentcategorie (documentCategorieId, documentCategorieLibelle) VALUES
+  (1, 'Appel d''offres'), (4, 'Plainte'), (5, 'Clarification'), (6, 'Correspondance');
+
 INSERT INTO typemarche (typeMarcheId, typeMarcheLibelle, typeMarcheAcronyme, typeMarcheDescription, typeMarcheOrdre, etatId) VALUES
   (1, 'Travaux', 'TRX', 'Marchés de travaux', 1, 67), (2, 'Fournitures', 'FRN', 'Marchés de fournitures', 2, 67),
   (3, 'Services', 'SRV', 'Marchés de services', 3, 67);
@@ -50,7 +59,8 @@ INSERT INTO categorieprojet (categorieProjetId, categorieProjetLibelle, categori
   (1, 'Bâtiment', 'Critères des travaux de bâtiment');
 INSERT INTO criterecategoriecritere (categorieProjetId, critereId, Critere_typeElimination) VALUES (1, 1, 1);
 INSERT INTO typecahierdescharges (typeCahierDesChargesId, typeCahierDesChargesDescription, typeCahierDesChargesCode) VALUES
-  (1, 'Cahier des clauses administratives', 'CCA'), (2, 'Cahier des clauses techniques et financières', 'CCTF');
+  (1, 'Cahier des clauses administratives générales', 'CCAG'), (2, 'Cahier des clauses administratives particulières', 'CCAP'),
+  (3, 'Cahier des clauses techniques particulières', 'CCTP'), (4, 'Cahier des prescriptions spécifiques', 'CPS');
 
 INSERT INTO formejuridique (formeJuridiqueId, formeJuridiqueNom) VALUES (1, 'SARL'), (2, 'SA');
 INSERT INTO fonction (fonctionId, fonctionLibelle) VALUES (1, 'Gérant'), (2, 'Directeur commercial');

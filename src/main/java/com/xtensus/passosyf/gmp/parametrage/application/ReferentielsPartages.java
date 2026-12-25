@@ -4,6 +4,8 @@ import com.xtensus.passosyf.gmp.parametrage.CategorieEtat;
 import com.xtensus.passosyf.gmp.parametrage.Referentiels;
 import com.xtensus.passosyf.gmp.parametrage.domain.CatalogueReferentiels;
 import com.xtensus.passosyf.gmp.parametrage.infrastructure.ReferentielJdbc;
+import java.math.BigDecimal;
+import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -16,6 +18,16 @@ class ReferentielsPartages implements Referentiels {
     @Override
     public boolean existe(String code, int id) {
         return referentiels.trouver(CatalogueReferentiels.trouver(code).orElseThrow(), id).isPresent();
+    }
+
+    @Override
+    public Optional<Object> valeur(String code, int id, String champ) {
+        return referentiels.trouver(CatalogueReferentiels.trouver(code).orElseThrow(), id).map(ligne -> ligne.get(champ));
+    }
+
+    @Override
+    public Optional<BigDecimal> tauxTva(int id) {
+        return valeur("taux-tva", id, "valeur").map(v -> new BigDecimal(v.toString()));
     }
 
     @Override

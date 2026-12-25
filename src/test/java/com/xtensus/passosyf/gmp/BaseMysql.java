@@ -28,7 +28,13 @@ public final class BaseMysql {
     }
 
     public static MySQLContainer provisoire() {
-        return conteneur(Stream.concat(scripts("db/provisoire").stream(), scripts("db/scripts").stream()).toList());
+        // Les fichiers 90 et suivants de db/provisoire remplissent les tables créées par db/scripts.
+        List<Path> provisoires = scripts("db/provisoire");
+        return conteneur(Stream.of(
+                        provisoires.stream().filter(p -> !p.getFileName().toString().startsWith("9")),
+                        scripts("db/scripts").stream(),
+                        provisoires.stream().filter(p -> p.getFileName().toString().startsWith("9")))
+                .flatMap(p -> p).toList());
     }
 
     private static MySQLContainer conteneur(List<Path> scripts) {

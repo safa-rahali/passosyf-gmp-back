@@ -53,6 +53,11 @@ public class FournisseurJdbc {
                 .param("id", id).param("jour", jour).query(Integer.class).list().isEmpty();
     }
 
+    public List<Integer> parTypeMarche(int typeMarcheId) {
+        return jdbc.sql("SELECT DISTINCT soumissionnaireId FROM soumissionnairetypemarche WHERE typeMarcheId = :type")
+                .param("type", typeMarcheId).query(Integer.class).list();
+    }
+
     public Optional<IdentiteFournisseur> trouver(int id) {
         List<Integer> types = jdbc.sql("SELECT typeMarcheId FROM soumissionnairetypemarche WHERE soumissionnaireId = :id ORDER BY typeMarcheId")
                 .param("id", id).query(Integer.class).list();

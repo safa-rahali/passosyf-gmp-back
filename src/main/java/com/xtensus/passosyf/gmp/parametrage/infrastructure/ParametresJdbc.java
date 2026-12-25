@@ -9,30 +9,38 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 
-/** Tables héritées {@code variables} et {@code variablestemplate}. */
+/** Tables héritées {@code variables} et {@code variablestemplate}, et table {@code gmp_parametre}. */
 @Repository
 @RequiredArgsConstructor
 public class ParametresJdbc {
 
-    private static final String SELECTION = """
-            SELECT variablesId AS id, variablesLibelle AS libelle, CAST(variablesValeur AS CHAR) AS valeur,
-                   variablesSymbole AS symbole, variablesContenu AS contenu, variablesOrdre AS ordre
-            FROM\s""";
-
     private final JdbcClient jdbc;
 
     public List<ParametreGeneral> lister(JeuParametres jeu) {
-        return jdbc.sql(SELECTION + jeu.table() + " ORDER BY variablesOrdre IS NULL, variablesOrdre, variablesId")
+        String ordre = jeu.colonne("ordre");
+        return jdbc.sql(selection(jeu) + " ORDER BY " + ordre + " IS NULL, " + ordre + ", " + jeu.colonne("id"))
                 .query(ParametreGeneral.class).list();
     }
 
     public Optional<ParametreGeneral> trouver(JeuParametres jeu, int id) {
-        return jdbc.sql(SELECTION + jeu.table() + " WHERE variablesId = :id").param("id", id)
+        return jdbc.sql(selection(jeu) + " WHERE " + jeu.colonne("id") + " = :id").param("id", id)
+                .query(ParametreGeneral.class).optional();
+    }
+
+    public Optional<ParametreGeneral> trouver(JeuParametres jeu, String libelle) {
+        return jdbc.sql(selection(jeu) + " WHERE " + jeu.colonneLibelle() + " = :libelle LIMIT 1").param("libelle", libelle)
                 .query(ParametreGeneral.class).optional();
     }
 
     public void modifier(JeuParametres jeu, int id, BigDecimal valeur, String contenu) {
-        jdbc.sql("UPDATE " + jeu.table() + " SET variablesValeur = :valeur, variablesContenu = :contenu WHERE variablesId = :id")
+        jdbc.sql("UPDATE " + jeu.table() + " SET " + jeu.colonne("valeur") + " = :valeur, " + jeu.colonne("contenu")
+                        + " = :contenu WHERE " + jeu.colonne("id") + " = :id")
                 .param("valeur", valeur).param("contenu", contenu).param("id", id).update();
+    }
+
+    private static String selection(JeuParametres jeu) {
+        return "SELECT " + jeu.colonne("id") + " AS id, " + jeu.colonneLibelle() + " AS libelle, CAST(" + jeu.colonne("valeur")
+                + " AS CHAR) AS valeur, " + jeu.colonne("symbole") + " AS symbole, " + jeu.colonne("contenu") + " AS contenu, "
+                + jeu.colonne("ordre") + " AS ordre FROM " + jeu.table();
     }
 }

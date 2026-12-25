@@ -13,6 +13,7 @@ import com.xtensus.passosyf.gmp.shared.security.UtilisateurCourant;
 import com.xtensus.passosyf.gmp.shared.temps.Horloge;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Stream;
 import lombok.RequiredArgsConstructor;
@@ -43,15 +44,20 @@ public class CommissionService implements Commissions {
     }
 
     @Override
-    public boolean utilisateurMembre(int commissionId) {
-        return commissions.commissionsDe(utilisateur.identifiant()).contains(commissionId);
+    public Optional<String> intitule(int commissionId) {
+        return commissions.trouver(commissionId).map(Commission::intitule);
+    }
+
+    @Override
+    public List<Integer> commissionsDeLUtilisateur() {
+        return commissions.commissionsDe(utilisateur.identifiant());
     }
 
     public List<Commission> lister() {
         if (voitTout()) {
             return commissions.lister();
         }
-        Set<Integer> siennes = new HashSet<>(commissions.commissionsDe(utilisateur.identifiant()));
+        Set<Integer> siennes = new HashSet<>(commissionsDeLUtilisateur());
         return commissions.lister().stream().filter(c -> siennes.contains(c.id())).toList();
     }
 
@@ -139,7 +145,7 @@ public class CommissionService implements Commissions {
 
     /** Hors périmètre, une commission est introuvable. */
     private Commission trouver(int id) {
-        if (!voitTout() && !utilisateurMembre(id)) {
+        if (!voitTout() && !commissionsDeLUtilisateur().contains(id)) {
             throw ErreursCommissions.introuvable();
         }
         return commissions.trouver(id).orElseThrow(ErreursCommissions::introuvable);

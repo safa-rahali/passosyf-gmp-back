@@ -3,6 +3,7 @@ package com.xtensus.passosyf.gmp.shared.error;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.context.MessageSourceResolvable;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
@@ -13,6 +14,8 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.WebRequest;
+import org.springframework.web.method.annotation.HandlerMethodValidationException;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
 /**
@@ -57,6 +60,27 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         pd.setProperty(PROPRIETE_CODE, "GMP-VALID-400");
         pd.setProperty("erreurs", erreurs);
         return ResponseEntity.badRequest().body(pd);
+    }
+
+    /** Paramètre de formulaire absent, vide ou trop long. */
+    @Override
+    protected ResponseEntity<Object> handleHandlerMethodValidationException(HandlerMethodValidationException ex, HttpHeaders headers,
+                                                                             HttpStatusCode status, WebRequest request) {
+        ProblemDetail pd = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, String.join(" ",
+                ex.getAllErrors().stream().map(MessageSourceResolvable::getDefaultMessage).toList()));
+        pd.setTitle("Saisie invalide");
+        pd.setProperty(PROPRIETE_CODE, "GMP-VALID-400");
+        return ResponseEntity.badRequest().body(pd);
+    }
+
+    /** Fichier déposé plus gros que la limite (GMP_TAILLE_MAX_FICHIER). */
+    @Override
+    protected ResponseEntity<Object> handleMaxUploadSizeExceededException(MaxUploadSizeExceededException ex, HttpHeaders headers,
+                                                                           HttpStatusCode status, WebRequest request) {
+        ProblemDetail pd = ProblemDetail.forStatusAndDetail(HttpStatus.CONTENT_TOO_LARGE, "Le fichier est trop volumineux.");
+        pd.setTitle("Fichier refusé");
+        pd.setProperty(PROPRIETE_CODE, "GMP-DOC-413");
+        return ResponseEntity.status(HttpStatus.CONTENT_TOO_LARGE).body(pd);
     }
 
     @ExceptionHandler(Exception.class)

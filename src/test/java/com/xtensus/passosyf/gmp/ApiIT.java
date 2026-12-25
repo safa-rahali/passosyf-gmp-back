@@ -12,6 +12,8 @@ import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.oauth2.jwt.JwtDecoder;
+import org.springframework.test.context.DynamicPropertyRegistry;
+import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
@@ -25,8 +27,17 @@ public abstract class ApiIT {
     @ServiceConnection
     protected static final MySQLContainer MYSQL = BaseMysql.provisoire();
 
+    private static final FauxAlfresco ALFRESCO = new FauxAlfresco();
+
     static {
         MYSQL.start();
+    }
+
+    @DynamicPropertySource
+    static void ged(DynamicPropertyRegistry registre) {
+        registre.add("gmp.ged.url", ALFRESCO::url);
+        registre.add("gmp.ged.utilisateur", () -> "test");
+        registre.add("gmp.ged.mot-de-passe", () -> "test");
     }
 
     @MockitoBean

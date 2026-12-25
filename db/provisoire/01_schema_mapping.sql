@@ -61,7 +61,6 @@ CREATE TABLE `appeloffres` (
 CREATE TABLE `appeloffresoumissionnaire` (
   `appelOffreReference` int NOT NULL,
   `soumissionnaireReference` int NOT NULL,
-  `appeloffresId` int,
   PRIMARY KEY (`appelOffreReference`, `soumissionnaireReference`)
 ) ENGINE=InnoDB;
 

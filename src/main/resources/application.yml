@@ -1,6 +1,10 @@
 spring:
   application:
     name: gmp-backend
+  servlet:
+    multipart:
+      max-file-size: ${GMP_TAILLE_MAX_FICHIER:20MB}
+      max-request-size: ${GMP_TAILLE_MAX_FICHIER:20MB}
   datasource:
     # Base propre à GMP, reprise de l'ancienne application (question Q2 de l'audit, à confirmer).
     url: ${GMP_DB_URL:jdbc:mysql://localhost:3306/gmp}
@@ -26,6 +30,14 @@ spring:
 gmp:
   # Heure locale des dates enregistrées : Tunisie par défaut.
   fuseau-horaire: ${GMP_FUSEAU_HORAIRE:Africa/Tunis}
+  # Alfresco 26.1, API REST v1. Sans URL, le dépôt de documents est refusé avec un message clair.
+  ged:
+    url: ${GMP_GED_URL:}
+    utilisateur: ${GMP_GED_UTILISATEUR:}
+    mot-de-passe: ${GMP_GED_MOT_DE_PASSE:}
+    # Dossier racine dans Alfresco, créé au premier dépôt.
+    racine: ${GMP_GED_RACINE:PASSOSYF/GMP}
+    extensions: ${GMP_GED_EXTENSIONS:pdf,doc,docx,xls,xlsx,odt,ods,jpg,jpeg,png,gif}
   cors:
     allowed-origins: ${GMP_CORS_ORIGINS:http://localhost:4200}
 

@@ -16,6 +16,12 @@ Liste unique, à traiter une fois tous les lots réalisés (consigne du 25/12/20
 | Q1 à Q4 | Dépôts `-back` et `-front`, base séparée, préfixe `gmp_`, sept rôles | 0 |
 | Q29 | Tunisie, `Africa/Tunis`, français seul | 0 |
 | Q9 | La liste rouge bloque invitation, soumission et contrat pendant la période | 2 |
+| Q5, Q6 | GMP crée et suit les AO, toujours depuis un dossier PPM, lu dans une copie locale | 3 |
+| Q7 | Dossiers validés du périmètre, sans AO ; état et date minimale paramétrés | 3 |
+| Q10 | Suppression au premier état et sans élément lié, sinon annulation motivée | 3 |
+| Q12 | Note technique minimale de 70 %, modifiable par lot | 3 |
+| Q30 | Dinars à trois décimales, calcul exact par le serveur | 3 |
+| Q32 | Anciens documents Alfresco listés sans téléchargement | 3 |
 | Q31 | Ni sauvegarde ni restauration depuis l'application, comptes dans Keycloak | 0, 1 |
 
 ## Nouvelles questions
@@ -29,6 +35,11 @@ Liste unique, à traiter une fois tous les lots réalisés (consigne du 25/12/20
 | N5 | Deux fournisseurs peuvent-ils avoir le même matricule fiscal ? | Oui, comme dans l'ancienne application. | 2 |
 | N6 | La composition d'une commission déjà affectée peut-elle changer ? | Non. | 2 |
 | N7 | `utilisateursLogin` contient-il l'identifiant Keycloak des membres ? | Supposé ; sinon l'administrateur le saisit dans « Personnes ». | 2 |
+| N8 | Peut-on remplacer un cahier ou une commission déjà affectés ? | Non, comme dans l'ancienne application. | 3 |
+| N9 | Peut-on publier sans commission ni fournisseur invité ? | Oui, comme avant ; ils sont exigés au dépouillement. | 3 |
+| N10 | Le document de décision est-il obligatoire pour la liste rouge ? | Non bloquant : il se dépose après l'inscription. | 3 |
+| N11 | Qui voit quels AO ? L'ancien code ne lisait que le plan PPM 75. | Autorités attribuées par l'administrateur ; rien sans attribution. | 3 |
+| N12 | Comment les dossiers PPM arrivent-ils dans GMP ? | Copie importée par requête, en attendant une API ou Kafka. | 3 |
 
 ## À vérifier sur le dump
 
@@ -36,3 +47,5 @@ Liste unique, à traiter une fois tous les lots réalisés (consigne du 25/12/20
 - `lot`, `phase` et les trois tables de détail des soumissions : numéro généré par la base (supposé, car l'ancien code ne le renseigne pas).
 - Libellés réels des états et des types de procès-verbal.
 - Montants : le mapping les déclare en `float`, soit environ 7 chiffres significatifs. Si c'est aussi le type en base, les millimes se perdent au-delà d'environ 16 000 dinars. Proposition : conversion en `DECIMAL(18,3)` avec script et retour arrière, après accord.
+- Identifiants 1 à 4 des types de cahier, et sens des types de critère 2 et 3 (technique ou financier).
+- Identifiants des types de marché : identiques à ceux de PPM ?

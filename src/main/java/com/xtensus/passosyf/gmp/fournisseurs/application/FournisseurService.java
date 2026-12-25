@@ -11,6 +11,7 @@ import com.xtensus.passosyf.gmp.shared.journal.ActionJournal;
 import com.xtensus.passosyf.gmp.shared.journal.Journal;
 import com.xtensus.passosyf.gmp.shared.temps.Horloge;
 import java.time.LocalDate;
+import java.util.Collection;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -40,6 +41,20 @@ public class FournisseurService implements Fournisseurs {
     @Override
     public boolean exclu(int id, LocalDate date) {
         return fournisseurs.exclu(id, date);
+    }
+
+    @Override
+    public List<Resume> resumes(Collection<Integer> ids) {
+        return lister().stream().filter(f -> ids.contains(f.id())).map(FournisseurService::resume).toList();
+    }
+
+    @Override
+    public List<Resume> parTypeMarche(int typeMarcheId) {
+        return resumes(fournisseurs.parTypeMarche(typeMarcheId));
+    }
+
+    private static Resume resume(ResumeFournisseur f) {
+        return new Resume(f.id(), f.raisonSociale(), f.email(), f.compteActif(), f.exclu());
     }
 
     public List<ResumeFournisseur> lister() {
@@ -90,6 +105,12 @@ public class FournisseurService implements Fournisseurs {
     public List<Exclusion> exclusions(int id) {
         obtenir(id);
         return exclusions.lister(id);
+    }
+
+    /** L'inscription, si elle concerne bien ce fournisseur. */
+    public Exclusion exclusion(int id, int exclusionId) {
+        return exclusions(id).stream().filter(e -> e.id() == exclusionId).findFirst()
+                .orElseThrow(ErreursFournisseurs::introuvable);
     }
 
     @Transactional

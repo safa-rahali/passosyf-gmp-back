@@ -2,7 +2,7 @@
 admin: adminAdresse, adminCIN, adminId, adminLogin, adminMail, adminNom, adminsuppression, adminTelephone, motDePasse
 appeloffreclarification: appelOffreClarificationDate, appelOffreClarificationDescription, appelOffreClarificationId, appelOffreClarificationTitre, appelOffreId
 appeloffres: appelOffreAvis, appelOffreCode, appelOffreCoutEstime, appelOffreDateLimiteRemise, appelOffreDateLimiteRetrait, appelOffreDatePublication, appelOffreDateSeanceOuverturePlis, appelOffreEtatPrincipale, appelOffreIntitule, appelOffreNbrLots, appelOffreObjet, appelOffrePrixDoc, appeloffresId, cahierChargesGeneralReference, cahierClausesAdministrativesReference, detailsAnnulation, etatId, modeReglementId, natureId, realisationId
-appeloffresoumissionnaire: appeloffresId, soumissionnaireReference
+appeloffresoumissionnaire: appelOffreReference, soumissionnaireReference
 avance: appelOffreReference, avanceDateAccord, avanceDateDemande, avanceDescription, avanceIntitule, avanceMontantHT, avanceMontantTTC, avancePourcentageDemande, avanceReference, etatId, lotReference, modeReglementId
 blacklistemotif: blackListeMotifDescription, blackListeMotifLibelle, blackListeMotiftId
 cahierchargesgeneral: cahierChargesGeneralCode, cahierChargesGeneralLibelle, cahierChargesGeneralReference

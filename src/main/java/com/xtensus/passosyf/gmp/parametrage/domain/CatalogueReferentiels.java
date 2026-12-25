@@ -75,6 +75,7 @@ public final class CatalogueReferentiels {
                     .utilise("criterecahierclausefintech", "Operateur_id")
                     .utilise("criterecahierclausesadministratives", "Operateur_id").fin(),
             de("types-cahier-charges", "Type de cahier des charges", "typecahierdescharges", "typeCahierDesChargesId")
+                    .proteger(1, 2, 3, 4)
                     .libelle("typeCahierDesChargesDescription", 254)
                     .texte("code", "typeCahierDesChargesCode", "Code", true, 254)
                     .utilise("cahierclausesadministratives", "typeCahierDesChargesId")
