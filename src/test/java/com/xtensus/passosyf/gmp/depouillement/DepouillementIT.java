@@ -11,6 +11,7 @@ import com.jayway.jsonpath.JsonPath;
 import com.xtensus.passosyf.gmp.ApiIT;
 import com.xtensus.passosyf.gmp.shared.security.Roles;
 import java.util.List;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.test.web.servlet.ResultActions;
 
@@ -27,6 +28,12 @@ class DepouillementIT extends ApiIT {
     private int ao;
     private int lotA;
     private int lotB;
+
+    /** Les copies dépouillées ne doivent pas être vues comme des contrats à conclure par les autres tests. */
+    @AfterEach
+    void ranger() {
+        jdbc.sql("UPDATE appeloffres SET etatId = 4 WHERE appeloffresId = ?").param(ao).update();
+    }
 
     @Test
     void vaDeLOuvertureALAttributionAuMoinsDisant() throws Exception {
