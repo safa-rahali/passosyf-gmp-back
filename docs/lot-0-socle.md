@@ -10,7 +10,7 @@ Le fichier `gmp2021.sql` reçu le 25/12/2026 est lisible et complet, mais il con
 
 Il n'a pas été utilisé ni ajouté au dépôt. La configuration de l'ancienne application désigne la base `wwwgmpsppminefid` : c'est elle qu'il faut exporter (`mysqldump --single-transaction --routines`).
 
-Le schéma n'est pas reconstitué à partir du code. En attendant le dump, `src/main/resources/schema/contrat-gmp.txt` liste les 110 tables et 717 colonnes citées par l'ancien mapping Hibernate. Il sert seulement à contrôler la base :
+Aucune base de référence n'est reconstituée à partir du code (depuis le lot 1, une base provisoire de test est tirée du mapping : `db/provisoire`). En attendant le dump, `src/main/resources/schema/contrat-gmp.txt` liste les 110 tables et 717 colonnes citées par l'ancien mapping Hibernate. Il sert seulement à contrôler la base :
 - `/actuator/health` reste `DOWN` et cite ce qui manque ;
 - limites : ne sont pas relevées les propriétés sans nom de colonne explicite, ni les tables de liaison d'autres catalogues (`eventlog`, `eventgroupe`, `groupeuser`, `utilisateursgroupe`).
 

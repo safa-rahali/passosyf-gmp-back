@@ -29,7 +29,7 @@ class SocleIT {
 
     @Container
     @ServiceConnection
-    static MySQLContainer mysql = BaseMysql.conteneur();
+    static MySQLContainer mysql = BaseMysql.vide();
 
     @MockitoBean
     JwtDecoder jwtDecoder;

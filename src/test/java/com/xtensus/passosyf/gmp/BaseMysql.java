@@ -11,7 +11,8 @@ import org.testcontainers.utility.MountableFile;
 
 /**
  * Conteneur MySQL 8.4 avec les scripts versionnés (db/scripts, hors retours arrière), dans l'ordre.
- * La base de référence anonymisée sera chargée avant eux dès que le dump de GMP sera fourni.
+ * {@link #provisoire()} ajoute avant eux le schéma tiré de l'ancien mapping et des données fictives
+ * (db/provisoire), à remplacer par la base de référence anonymisée dès que le dump de GMP sera fourni.
  */
 public final class BaseMysql {
 
@@ -21,20 +22,29 @@ public final class BaseMysql {
     private BaseMysql() {
     }
 
-    public static MySQLContainer conteneur() {
+    /** Base vide, scripts versionnés seulement. */
+    public static MySQLContainer vide() {
+        return conteneur(scripts("db/scripts"));
+    }
+
+    public static MySQLContainer provisoire() {
+        return conteneur(Stream.concat(scripts("db/provisoire").stream(), scripts("db/scripts").stream()).toList());
+    }
+
+    private static MySQLContainer conteneur(List<Path> scripts) {
         MySQLContainer mysql = new MySQLContainer("mysql:8.4")
                 .withDatabaseName("gmp")
                 .withCommand("--character-set-server=utf8mb4", "--collation-server=utf8mb4_0900_ai_ci");
         int ordre = 10;
-        for (Path script : scripts()) {
+        for (Path script : scripts) {
             mysql.withCopyFileToContainer(MountableFile.forHostPath(script, LECTURE_SEULE),
                     "/docker-entrypoint-initdb.d/" + ordre++ + "_" + script.getFileName());
         }
         return mysql;
     }
 
-    private static List<Path> scripts() {
-        try (Stream<Path> fichiers = Files.list(Path.of("db/scripts"))) {
+    private static List<Path> scripts(String dossier) {
+        try (Stream<Path> fichiers = Files.list(Path.of(dossier))) {
             return fichiers
                     .filter(p -> p.toString().endsWith(".sql") && !p.toString().endsWith(".rollback.sql"))
                     .sorted()

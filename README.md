@@ -14,15 +14,18 @@ Le front Angular se trouve dans le dépôt `passosyf-gmp-front`.
 
 - Audit de l'application héritée, questions et lots : [`docs/analyse-application-heritee.md`](docs/analyse-application-heritee.md)
 - Lot 0 (socle) : [`docs/lot-0-socle.md`](docs/lot-0-socle.md)
+- Lot 1 (paramétrage) : [`docs/lot-1-parametrage.md`](docs/lot-1-parametrage.md)
+- Questions et remarques à traiter : [`docs/questions-et-remarques.md`](docs/questions-et-remarques.md)
 - Recette : [`docs/deploiement-recette.md`](docs/deploiement-recette.md)
 
-**État : lot 0 incomplet.** Le socle fonctionne, mais la base de GMP n'a pas encore été fournie. `/actuator/health` répond donc `DOWN` (110 tables absentes) : c'est voulu.
+**État : lot 1 développé sur une base provisoire.** Le dump de GMP est attendu : voir [`db/provisoire`](db/provisoire/README.md). Rien n'est fusionné dans `main` avant.
 
 ## Modules
 
 | Module | Périmètre | Dépendances autorisées |
 |---|---|---|
-| `shared` | Sécurité, erreurs RFC 7807, contrôle du schéma hérité, `GET /api/v1/moi` | aucune |
+| `parametrage` | Référentiels, critères des catégories de projet, paramètres | `shared` |
+| `shared` | Sécurité, erreurs RFC 7807, journal, contrôle du schéma hérité, `GET /api/v1/moi` | aucune |
 
 ## Démarrer en local
 

@@ -1,6 +1,6 @@
 # Environnement de DÉVELOPPEMENT local de GMP (ne pas utiliser en recette ni en production).
 #   docker compose up -d
-# MySQL 8.4 : base vide et table de suivi des scripts, en attendant la base de référence de GMP.
+# MySQL 8.4 : base provisoire (db/provisoire) et données fictives, en attendant la base de référence de GMP.
 # Keycloak 26.8 : realm dédié « gmp » (utilisateurs de test, mot de passe Gmp!2026), thème PASSOSYF.
 # Mailpit : serveur SMTP de développement, http://localhost:8025.
 name: gmp
@@ -18,6 +18,8 @@ services:
       - "3306:3306"
     volumes:
       - mysql-data:/var/lib/mysql
+      - ./db/provisoire/01_schema_mapping.sql:/docker-entrypoint-initdb.d/01_schema_mapping.sql:ro
+      - ./db/provisoire/02_donnees_fictives.sql:/docker-entrypoint-initdb.d/02_donnees_fictives.sql:ro
       - ./db/scripts/000_schema_version.sql:/docker-entrypoint-initdb.d/10_000_schema_version.sql:ro
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p${MYSQL_ROOT_PASSWORD:-root-dev}"]
