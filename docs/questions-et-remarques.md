@@ -24,6 +24,7 @@ Liste unique, à traiter une fois tous les lots réalisés (consigne du 25/12/20
 | Q11 | Ordre administratif, technique, financier par défaut ; choix à l'ouverture de chaque AO | 5 |
 | Q13, Q14 | Montant strictement positif sans plafond, TVA à 0 % acceptée | 5 |
 | Q15 | Offre TTC la plus basse ; à égalité, choix motivé de la commission | 5 |
+| Q16 | Code de contrat unique, garanti par le serveur ; les doublons hérités ne sont pas modifiés | 6 |
 | Q32 | Anciens documents Alfresco listés sans téléchargement | 3 |
 | Q31 | Ni sauvegarde ni restauration depuis l'application, comptes dans Keycloak | 0, 1 |
 
@@ -55,6 +56,11 @@ Liste unique, à traiter une fois tous les lots réalisés (consigne du 25/12/20
 | N22 | Quel état donner à un AO dont tous les lots sont infructueux ? | L'état ne change pas, comme avant ; l'écran affiche « Terminé » et « Infructueux ». | 5 |
 | N23 | Relancer par e-mail les fournisseurs dont une pièce manque ? L'ancien modèle `relance_document_manquant` existe. | Pas à ce stade : prévu avec les lettres du lot 10. | 5 |
 | N24 | Qui saisit le dépouillement ? | Les membres de la commission de l'AO et l'administrateur. | 5 |
+| N25 | Quand un AO a des lots infructueux, passe-t-il à « contrat conclu » ? L'ancien code attendait un contrat sur tous les lots, donc jamais. | Oui, dès que tous les lots attribués ont un contrat. | 6 |
+| N26 | Jusqu'à quel moment peut-on résilier ? L'ancien écran ne le proposait que sur un contrat « Signé », le code l'acceptait toujours. | Seulement à l'état « Signé ». À étendre aux marchés en cours ? | 6 |
+| N27 | Après une résiliation, peut-on conclure un nouveau contrat sur les mêmes lots ? | Non, comme avant : les lots restent liés au contrat résilié. | 6 |
+| N28 | L'annonce de l'attribution doit-elle partir seule à la création du contrat ? | Non, comme avant : un bouton l'envoie. | 6 |
+| N29 | Un fournisseur qui a gagné un autre lot recevait aussi l'e-mail « non attribué ». | Corrigé : seuls les invités sans aucun lot le reçoivent. | 6 |
 
 ## À vérifier sur le dump
 
@@ -65,3 +71,5 @@ Liste unique, à traiter une fois tous les lots réalisés (consigne du 25/12/20
 - Identifiants 1 à 4 des types de cahier, et sens des types de critère 2 et 3 (technique ou financier).
 - Identifiants des types de marché : identiques à ceux de PPM ?
 - Libellés des 11 états secondaires du dépouillement, et numérotation automatique de `detailfinancier`.
+- Codes de contrat en double : `SELECT TRIM(marcheContratCode), COUNT(*) FROM marche GROUP BY 1 HAVING COUNT(*) > 1`.
+- Montants attribués des contrats de plusieurs lots : l'ancien calcul ajoutait à chaque lot le total des lots précédents. Les contrats existants sont à contrôler (voir `docs/lot-6-contrats.md`).

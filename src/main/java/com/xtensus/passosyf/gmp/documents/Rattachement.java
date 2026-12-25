@@ -3,7 +3,10 @@ package com.xtensus.passosyf.gmp.documents;
 /** Élément auquel un document est joint. */
 public record Rattachement(Type type, int id) {
 
-    /** Une colonne de la table {@code document} par type ; catégorie héritée quand l'ancien code en pose une. */
+    /**
+     * Une colonne de la table {@code document} par type ; catégorie héritée quand l'ancien code en pose une.
+     * Les types sans colonne passent par {@code gmp_document_lien}.
+     */
     public enum Type {
         APPEL_OFFRES("documentAppelOffreId", 1, "AppelOffre"),
         LISTE_ROUGE("documentSoumissionnaireblacklist", null, "ListeRouge"),
@@ -11,7 +14,8 @@ public record Rattachement(Type type, int id) {
         // Les trois suivants : un message de l'échange, et non l'échange lui-même.
         CLARIFICATION("correspondanceClrHisId", 5, "Clarification"),
         PLAINTE("documentPlainteId", 4, "Plainte"),
-        CORRESPONDANCE("correspondanceClrHisId", 6, "Correspondance");
+        CORRESPONDANCE("correspondanceClrHisId", 6, "Correspondance"),
+        MARCHE("Marche");
 
         private final String colonne;
         private final Integer categorieId;
@@ -23,6 +27,11 @@ public record Rattachement(Type type, int id) {
             this.dossier = dossier;
         }
 
+        Type(String dossier) {
+            this(null, null, dossier);
+        }
+
+        /** Vide pour un type lié par {@code gmp_document_lien}. */
         public String colonne() {
             return colonne;
         }

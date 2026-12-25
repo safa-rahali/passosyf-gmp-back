@@ -3,6 +3,7 @@ package com.xtensus.passosyf.gmp.notifications.application;
 import com.xtensus.passosyf.gmp.appelsoffres.AppelOffresAnnule;
 import com.xtensus.passosyf.gmp.appelsoffres.AppelsOffres;
 import com.xtensus.passosyf.gmp.appelsoffres.AvisPublie;
+import com.xtensus.passosyf.gmp.contrats.AttributionAnnoncee;
 import com.xtensus.passosyf.gmp.echanges.ClarificationRepondue;
 import com.xtensus.passosyf.gmp.fournisseurs.CompteFournisseurChange;
 import com.xtensus.passosyf.gmp.fournisseurs.Fournisseurs;
@@ -66,6 +67,16 @@ public class Notificateur {
                 notifier(TypeNotification.CLARIFICATION, e.reponseId(), invites(ao.id()), valeurs(ao))));
     }
 
+    /** Pour ces deux e-mails, #p est l'intitulé de l'appel d'offres, et non l'organisme. */
+    @EventListener
+    void surAttribution(AttributionAnnoncee e) {
+        proteger(() -> appelsOffres.trouver(e.appelOffresId()).ifPresent(ao -> {
+            Map<String, String> valeurs = new HashMap<>(Map.of("#p", ao.intitule(), "#n", e.code(), "#d", ao.code()));
+            notifier(TypeNotification.ATTRIBUTION, e.marcheId(), fournisseurs.resumes(List.of(e.titulaireId())), valeurs);
+            notifier(TypeNotification.NON_ATTRIBUTION, ao.id(), fournisseurs.resumes(e.nonRetenus()), valeurs);
+        }));
+    }
+
     @EventListener
     void surCompte(CompteFournisseurChange e) {
         String instant = INSTANT.format(horloge.maintenant());
@@ -87,7 +98,7 @@ public class Notificateur {
             return;
         }
         String organisme = PARAMETRES_ORGANISME.stream().flatMap(p -> parametres.texte(p).stream()).findFirst().orElse("");
-        valeurs.put("#p", organisme);
+        valeurs.putIfAbsent("#p", organisme);
         valeurs.put("#I", organisme);
         notifications.modeles().stream().filter(m -> m.type() == type && m.active()).findFirst().ifPresent(modele ->
                 destinataires.stream().filter(f -> f.email() != null && !f.email().isBlank()).forEach(f ->

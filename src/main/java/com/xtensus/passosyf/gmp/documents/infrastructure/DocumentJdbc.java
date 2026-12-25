@@ -30,28 +30,40 @@ public class DocumentJdbc {
                                d.documentCommentaire AS commentaire, d.documentDateInsertion AS date, d.documentOrdre AS ordre,
                                g.nom_fichier AS nomFichier, g.taille AS taille, g.document_id IS NOT NULL AS disponible
                         FROM document d LEFT JOIN gmp_document_ged g ON g.document_id = d.documentId
-                        WHERE d.documentSupprime = 1 AND d.%s = :id
-                        ORDER BY d.documentOrdre IS NULL, d.documentOrdre, d.documentId""".formatted(r.type().colonne()))
+                        WHERE d.documentSupprime = 1 AND %s
+                        ORDER BY d.documentOrdre IS NULL, d.documentOrdre, d.documentId""".formatted(filtre(r)))
                 .param("id", r.id()).query(DocumentJoint.class).list();
     }
 
     /** Nombre de documents déposés, retirés compris : les références ne sont jamais réutilisées. */
     public int nombreDepots(Rattachement r) {
-        return jdbc.sql("SELECT COUNT(*) FROM document WHERE " + r.type().colonne() + " = :id").param("id", r.id())
+        return jdbc.sql("SELECT COUNT(*) FROM document d WHERE " + filtre(r)).param("id", r.id())
                 .query(Integer.class).single();
     }
 
     public int creer(Rattachement r, Depot d, String reference, String extension, int ordre, LocalDate date) {
         GeneratedKeyHolder cle = new GeneratedKeyHolder();
+        boolean colonne = r.type().colonne() != null;
         jdbc.sql("""
                         INSERT INTO document (documentReference, documentNom, documentObjet, documentCommentaire, documentType,
-                                              documentDateInsertion, documentSupprime, documentOrdre, documentCategorieId, %s)
-                        VALUES (:reference, :nom, :objet, :commentaire, :extension, :date, 1, :ordre, :categorie, :id)"""
-                        .formatted(r.type().colonne()))
+                                              documentDateInsertion, documentSupprime, documentOrdre, documentCategorieId%s)
+                        VALUES (:reference, :nom, :objet, :commentaire, :extension, :date, 1, :ordre, :categorie%s)"""
+                        .formatted(colonne ? ", " + r.type().colonne() : "", colonne ? ", :id" : ""))
                 .param("reference", reference).param("nom", d.nom()).param("objet", d.objet()).param("commentaire", d.commentaire())
                 .param("extension", "." + extension).param("date", date).param("ordre", ordre)
                 .param("categorie", r.type().categorieId()).param("id", r.id()).update(cle);
-        return cle.getKey().intValue();
+        int documentId = cle.getKey().intValue();
+        if (!colonne) {
+            jdbc.sql("INSERT INTO gmp_document_lien (document_id, type, element_id) VALUES (:document, :type, :id)")
+                    .param("document", documentId).param("type", r.type().name()).param("id", r.id()).update();
+        }
+        return documentId;
+    }
+
+    private static String filtre(Rattachement r) {
+        return r.type().colonne() != null ? "d." + r.type().colonne() + " = :id"
+                : "EXISTS (SELECT 1 FROM gmp_document_lien l WHERE l.document_id = d.documentId AND l.type = '" + r.type().name()
+                        + "' AND l.element_id = :id)";
     }
 
     public void enregistrerEmplacement(int documentId, Emplacement e, long taille) {

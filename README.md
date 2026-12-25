@@ -19,17 +19,26 @@ Le front Angular se trouve dans le dépôt `passosyf-gmp-front`.
 - Lot 3 (appels d'offres, documents) : [`docs/lot-3-appels-offres-documents.md`](docs/lot-3-appels-offres-documents.md)
 - Lot 4 (échanges, notifications) : [`docs/lot-4-echanges-notifications.md`](docs/lot-4-echanges-notifications.md)
 - Lot 5 (dépouillement) : [`docs/lot-5-depouillement.md`](docs/lot-5-depouillement.md)
+- Lot 6 (contrats) : [`docs/lot-6-contrats.md`](docs/lot-6-contrats.md)
 - Questions et remarques à traiter : [`docs/questions-et-remarques.md`](docs/questions-et-remarques.md)
 - Recette : [`docs/deploiement-recette.md`](docs/deploiement-recette.md)
 
-**État : lot 5 développé sur une base provisoire.** Le dump de GMP est attendu : voir [`db/provisoire`](db/provisoire/README.md). Rien n'est fusionné dans `main` avant.
+**État : lot 6 développé sur une base provisoire.** Le dump de GMP est attendu : voir [`db/provisoire`](db/provisoire/README.md). Rien n'est fusionné dans `main` avant.
 
 ## Modules
 
 | Module | Périmètre | Dépendances autorisées |
 |---|---|---|
+| `shared` | Sécurité, erreurs RFC 7807, journal, montants, contrôle du schéma hérité, `GET /api/v1/moi` | aucune |
 | `parametrage` | Référentiels, critères des catégories de projet, paramètres | `shared` |
-| `shared` | Sécurité, erreurs RFC 7807, journal, contrôle du schéma hérité, `GET /api/v1/moi` | aucune |
+| `documents` | Pièces jointes, Alfresco | `shared` |
+| `fournisseurs` | Fournisseurs, comptes, liste rouge | `shared`, `parametrage`, `documents` |
+| `commissions` | Commissions et leurs membres | `shared`, `parametrage` |
+| `appelsoffres` | Appels d'offres, lots, phases, cahiers des charges, périmètres, copie des dossiers PPM | les précédents |
+| `echanges` | Clarifications, correspondances, plaintes | `appelsoffres`, `fournisseurs`, `documents` et leurs bases |
+| `depouillement` | Examen des soumissions, attribution des lots | `appelsoffres`, `fournisseurs`, `commissions` et leurs bases |
+| `contrats` | Contrats, résiliation, annonce de l'attribution | `depouillement`, `appelsoffres`, `fournisseurs`, `documents` et leurs bases |
+| `notifications` | E-mails aux fournisseurs | `appelsoffres`, `echanges`, `contrats`, `fournisseurs` et leurs bases |
 
 ## Démarrer en local
 

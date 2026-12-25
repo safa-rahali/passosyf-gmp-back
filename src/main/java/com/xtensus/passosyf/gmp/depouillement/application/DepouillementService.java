@@ -9,6 +9,7 @@ import com.xtensus.passosyf.gmp.appelsoffres.SuiviDepouillement.Dossier;
 import com.xtensus.passosyf.gmp.appelsoffres.SuiviDepouillement.LotDepouille;
 import com.xtensus.passosyf.gmp.appelsoffres.SuiviDepouillement.PhaseLot;
 import com.xtensus.passosyf.gmp.commissions.Commissions;
+import com.xtensus.passosyf.gmp.depouillement.Attributions;
 import com.xtensus.passosyf.gmp.depouillement.domain.Classement;
 import com.xtensus.passosyf.gmp.depouillement.domain.OffreLot;
 import com.xtensus.passosyf.gmp.depouillement.domain.OffreLot.Evaluation;
@@ -49,7 +50,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
-public class DepouillementService {
+public class DepouillementService implements Attributions {
 
     /** Ordre de l'ancienne application, donné aussi aux dépouillements qu'elle a commencés. */
     private static final Ordre ORDRE_PAR_DEFAUT = Ordre.ATF;
@@ -168,6 +169,20 @@ public class DepouillementService {
         }).toList();
         return new Fiche(id, d.code(), d.intitule(), d.objet(), d.dateOuverturePlis(), d.etat(), d.etape(), c.ordre(),
                 d.publie() && d.complet() && d.etape() == EtapeDepouillement.AVANT, ecriture, d.criteres(), candidats, lots);
+    }
+
+    @Override
+    public List<Attribution> attributions(int id) {
+        Contexte c = contexte(id);
+        Map<Integer, Integer> fournisseurParSoumission = c.soumissions().stream()
+                .collect(Collectors.toMap(Soumission::id, Soumission::fournisseurId));
+        return donnees.decisions(id).stream().filter(d -> d.soumissionId() != null).map(d -> {
+            Optional<OffreLot> offre = c.classement(c.lot(d.lotId())).offres().stream()
+                    .filter(o -> o.soumissionId() == d.soumissionId()).findFirst();
+            return new Attribution(d.lotId(), fournisseurParSoumission.get(d.soumissionId()), offre.map(OffreLot::pourcentage).orElse(null),
+                    offre.map(OffreLot::lignes).orElse(List.of()).stream()
+                            .map(l -> new PhaseAttribuee(l.phaseId(), l.tvaId(), l.montantHt(), l.montantTtc())).toList());
+        }).toList();
     }
 
     @Transactional

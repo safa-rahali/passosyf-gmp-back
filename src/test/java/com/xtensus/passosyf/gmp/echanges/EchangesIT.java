@@ -122,7 +122,7 @@ class EchangesIT extends ApiIT {
     @Test
     void unModeleDesactiveNEnvoieRienEtUnEchecEstReessaye() throws Exception {
         appeler(Roles.GESTIONNAIRE_AO, GET, MODELES, null).andExpect(status().isForbidden());
-        appeler(Roles.ADMIN, GET, MODELES, null).andExpect(jsonPath("$.serveur").value(true)).andExpect(jsonPath("$.notifications.length()").value(5));
+        appeler(Roles.ADMIN, GET, MODELES, null).andExpect(jsonPath("$.serveur").value(true)).andExpect(jsonPath("$.notifications.length()").value(7));
         String modele = "{\"active\":%s,\"objet\":\"Clarification\",\"message\":\"Bonjour #d\"}";
         appeler(Roles.ADMIN, PUT, MODELES + "/3", modele.formatted(false)).andExpect(jsonPath("$.active").value(false));
         repondre(Roles.ADMIN, "clarifications/1", 97, "X", null).andExpect(status().isCreated());

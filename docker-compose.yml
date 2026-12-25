@@ -24,6 +24,7 @@ services:
       - ./db/scripts/001_appels_offres_documents.sql:/docker-entrypoint-initdb.d/10_001_appels_offres_documents.sql:ro
       - ./db/scripts/002_notifications.sql:/docker-entrypoint-initdb.d/10_002_notifications.sql:ro
       - ./db/scripts/003_depouillement.sql:/docker-entrypoint-initdb.d/10_003_depouillement.sql:ro
+      - ./db/scripts/004_contrats.sql:/docker-entrypoint-initdb.d/10_004_contrats.sql:ro
       - ./db/provisoire/90_donnees_nouvelles_tables.sql:/docker-entrypoint-initdb.d/90_donnees_nouvelles_tables.sql:ro
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p${MYSQL_ROOT_PASSWORD:-root-dev}"]

@@ -60,3 +60,44 @@ INSERT INTO soumission (soumissionReference, appelOffreReference, soumissionnair
 INSERT INTO soumissiondocument (soumissionReference, soumissionDocumentTypeReference, soumissionDocumentNom, soumissionDocumentObjet, soumissionDocumentDateInsertion) VALUES
   (901, 1, 'Attestation fiscale', 'Dossier administratif', '2026-11-28 10:00:00'), (901, 2, 'Méthodologie', 'Offre technique', '2026-11-28 10:05:00'),
   (901, 3, 'Bordereau des prix', 'Offre financière', '2026-11-28 10:10:00');
+
+-- Un appel d'offres dépouillé : trois lots attribués, dont deux au même fournisseur, contrats à conclure.
+INSERT INTO gmp_dossier_ppm (id, code, reference, libelle, autorite_id, type_marche_id, mode_passation, etat_id,
+    date_dossier, date_lancement, date_attribution) VALUES
+  (9, 'D9', 'PPM-2026-009', 'Équipement de trois lycées (exemple)', 75, 2, 'Appel d''offres ouvert', 82, '2026-01-10', '2026-02-01', '2026-06-01');
+INSERT INTO appeloffres (appeloffresId, appelOffreCode, appelOffreIntitule, appelOffreObjet, natureId, modeReglementId, appelOffrePrixDoc,
+    appelOffreNbrLots, appelOffreCoutEstime, appelOffreDatePublication, appelOffreDateLimiteRetrait, appelOffreDateLimiteRemise,
+    appelOffreDateSeanceOuverturePlis, realisationId, etatId, appelOffreEtatPrincipale, cahierChargesGeneralReference) VALUES
+  (902, 'AO-EX-902', 'Équipement de trois lycées (exemple)', 'Équipement de trois lycées', 1, 1, 50, 3, 40000000, '2026-03-01',
+   '2026-04-01', '2026-05-01', '2026-05-02', 9, 8, 5, 901);
+INSERT INTO commissionappeloffre (commissionReference, appelOffreReference) VALUES (1, 902);
+INSERT INTO appeloffresoumissionnaire (appelOffreReference, soumissionnaireReference) VALUES (902, 1), (902, 2), (902, 3);
+INSERT INTO lot (lotReference, appelOffreReference, lotNumOrdre, lotType, lotEtatFinancier, lotEtatTechnique, etatId, lotCode, lotLibelle,
+    lotObjet, secteurActiviteeId, lotNombrePhases, lotDureeExecution, lotMontantHT, tauxTVAId, lotMontantTTC, lotPourcenntageNoteTechnique) VALUES
+  (911, 902, 1, 'Lot', 'État secondaire 3', 'État secondaire 3', 10, 'LOT-EX-11', 'Lycée A', 'Lycée A', 1, 2, 180, 12000000, 4, 14280000, 70),
+  (912, 902, 2, 'Lot', 'État secondaire 3', 'État secondaire 3', 10, 'LOT-EX-12', 'Lycée B', 'Lycée B', 1, 1, 90, 2000000, 4, 2380000, 70),
+  (913, 902, 3, 'Lot', 'État secondaire 3', 'État secondaire 3', 10, 'LOT-EX-13', 'Lycée C', 'Lycée C', 1, 1, 60, 1000000, 4, 1190000, 70);
+INSERT INTO phase (phaseReference, appelOffreReference, lotReference, phaseNumOrdre, etatId, phaseCode, phaseLibelle, phaseObjet,
+    phaseMontantHT, tauxTVAId, phaseMontantTTC, phaseDureeExecution) VALUES
+  (911, 902, 911, 1, 16, 'L1-P1', 'Mobilier', 'Mobilier', 11000000, 4, 13090000, 120), (912, 902, 911, 2, 16, 'L1-P2', 'Installation', 'Installation', 1000000, 4, 1190000, 60),
+  (913, 902, 912, 1, 16, 'L2-P1', 'Laboratoires', 'Laboratoires', 2000000, 4, 2380000, 90),
+  (914, 902, 913, 1, 16, 'L3-P1', 'Informatique', 'Informatique', 1000000, 4, 1190000, 60);
+INSERT INTO soumission (soumissionReference, appelOffreReference, soumissionnaireReference, etatId, soumissionRefLot, soumissionCommentaire,
+    soumissionEtatDepouillementAdministratif, soumissionEtatDepouillementTechnique, soumissionEtatDepouillementFinanciere) VALUES
+  (911, 902, 1, 48, 0, 'Soumission_AO-EX-902_Alpha', 'ok', 'ok', 'ok'), (913, 902, 3, 48, 0, 'Soumission_AO-EX-902_Gamma', 'ok', 'ok', 'ok');
+INSERT INTO detailtechnique (detailTechniqueReference, soumissionReference, detailTechniqueRefLot, detailTechniqueLibelle, detailTechniqueDescription) VALUES
+  (1, 911, 911, 'Références similaires', '36'), (2, 911, 911, 'Méthodologie', '50'), (3, 911, 912, 'Références similaires', '36'),
+  (4, 911, 912, 'Méthodologie', '45'), (1, 913, 913, 'Références similaires', '30'), (2, 913, 913, 'Méthodologie', '52');
+INSERT INTO detailfinancier (detailFinancierReference, soumissionReference, detailFinancierMontant, detailFinancierRefLot) VALUES
+  (911, 911, 14280000.149, 911), (912, 911, 2261000, 912), (913, 913, 1130500, 913);
+INSERT INTO detailsoffrefinancier (detailsFinancierId, soumissionId, tvaId, phaseId, appelOffreId, lotId, detaisOffreFinancierMontantHT,
+    detaisOffreFinancierValeurTVA, detaisOffreFinancierMontantTTC) VALUES
+  (911, 911, 4, 911, 902, 911, 11000000.125, 2090000.024, 13090000.149), (911, 911, 4, 912, 902, 911, 1000000, 190000, 1190000),
+  (912, 911, 4, 913, 902, 912, 1900000, 361000, 2261000), (913, 913, 4, 914, 902, 913, 950000, 180500, 1130500);
+INSERT INTO gmp_offre_phase (soumission_id, phase_id, tva_id, montant_ht, montant_ttc) VALUES
+  (911, 911, 4, 11000000.125, 13090000.149), (911, 912, 4, 1000000, 1190000), (911, 913, 4, 1900000, 2261000), (913, 914, 4, 950000, 1130500);
+INSERT INTO resultat (resultatReference, soumissionReference, resultatType, resultatEtat, resultatNote, resultatReferenceLot) VALUES
+  (911, 911, 'Accepter', 'actif', 86, 911), (912, 911, 'Accepter', 'actif', 81, 912), (913, 913, 'Accepter', 'actif', 82, 913);
+INSERT INTO gmp_depouillement (appel_offres_id, ordre, ouvert_le, ouvert_par) VALUES (902, 'ATF', '2026-05-02 10:00:00', 'exemple');
+INSERT INTO gmp_decision_lot (lot_id, resultat_id, decide_le, decide_par) VALUES
+  (911, 911, '2026-05-20 10:00:00', 'exemple'), (912, 912, '2026-05-20 10:00:00', 'exemple'), (913, 913, '2026-05-20 10:00:00', 'exemple');
