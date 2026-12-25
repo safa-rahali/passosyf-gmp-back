@@ -35,8 +35,8 @@ class CommissionsIT extends ApiIT {
     @Test
     void neChangePasUneCommissionAffectee() throws Exception {
         int id = creer(2);
-        jdbc.sql("INSERT INTO appeloffres (appeloffresId, modeReglementId, etatId, natureId, appelOffreCode) VALUES (901, 1, 1, 1, 'AO-901')").update();
-        jdbc.sql("INSERT INTO commissionappeloffre (commissionReference, appelOffreReference) VALUES (?, 901)").param(id).update();
+        jdbc.sql("INSERT INTO appeloffres (appeloffresId, modeReglementId, etatId, natureId, appelOffreCode) VALUES (99000, 1, 1, 1, 'AO-99000')").update();
+        jdbc.sql("INSERT INTO commissionappeloffre (commissionReference, appelOffreReference) VALUES (?, 99000)").param(id).update();
         composer(BASE + "/" + id, 101, "[102]").andExpect(status().isConflict());
         appeler(Roles.GESTIONNAIRE_AO, DELETE, BASE + "/" + id, null).andExpect(status().isConflict())
                 .andExpect(jsonPath("$.code").value("GMP-COMMISSION-002"));
