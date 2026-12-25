@@ -73,8 +73,8 @@ public class AppelOffresService implements AppelsOffres {
 
     @Override
     public Optional<Resume> trouver(int appelOffresId) {
-        return appelsOffres.trouver(appelOffresId).map(ao -> new Resume(ao.id(), ao.code(), ao.intitule(),
-                dossier(ao).map(DossierPpm::typeMarcheId).orElse(null)));
+        return appelsOffres.trouver(appelOffresId).map(ao -> new Resume(ao.id(), ao.code(), ao.intitule(), ao.objet(),
+                ao.dateLimiteRemise(), dossier(ao).map(DossierPpm::typeMarcheId).orElse(null)));
     }
 
     @Override

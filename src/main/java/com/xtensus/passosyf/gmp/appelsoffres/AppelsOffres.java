@@ -1,5 +1,6 @@
 package com.xtensus.passosyf.gmp.appelsoffres;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
@@ -7,7 +8,7 @@ import java.util.Optional;
 public interface AppelsOffres {
 
     /** @param typeMarcheId type de marché du dossier PPM, s'il est connu */
-    record Resume(int id, String code, String intitule, Integer typeMarcheId) {
+    record Resume(int id, String code, String intitule, String objet, LocalDate dateLimiteRemise, Integer typeMarcheId) {
     }
 
     /** Appels d'offres du périmètre de l'utilisateur connecté. */

@@ -21,6 +21,19 @@ spring:
         physical_naming_strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
         jdbc:
           time_zone: UTC
+  # Envoi des e-mails. Sans serveur, aucun e-mail n'est enregistré ni envoyé.
+  mail:
+    host: ${GMP_SMTP_HOST:}
+    port: ${GMP_SMTP_PORT:587}
+    username: ${GMP_SMTP_USER:}
+    password: ${GMP_SMTP_PASSWORD:}
+    properties:
+      mail.smtp.auth: ${GMP_SMTP_AUTH:true}
+      mail.smtp.starttls.enable: ${GMP_SMTP_STARTTLS:true}
+      mail.smtp.starttls.required: ${GMP_SMTP_STARTTLS:true}
+      mail.smtp.connectiontimeout: 10000
+      mail.smtp.timeout: 10000
+      mail.smtp.writetimeout: 10000
   security:
     oauth2:
       resourceserver:
@@ -38,10 +51,16 @@ gmp:
     # Dossier racine dans Alfresco, créé au premier dépôt.
     racine: ${GMP_GED_RACINE:PASSOSYF/GMP}
     extensions: ${GMP_GED_EXTENSIONS:pdf,doc,docx,xls,xlsx,odt,ods,jpg,jpeg,png,gif}
+  notifications:
+    expediteur: ${GMP_SMTP_FROM:}
   cors:
     allowed-origins: ${GMP_CORS_ORIGINS:http://localhost:4200}
 
 management:
+  health:
+    # Un serveur d'envoi absent ou arrêté ne rend pas l'application indisponible.
+    mail:
+      enabled: false
   endpoints:
     web:
       exposure:

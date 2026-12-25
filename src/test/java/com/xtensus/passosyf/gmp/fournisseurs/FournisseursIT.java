@@ -54,9 +54,6 @@ class FournisseursIT extends ApiIT {
     @Test
     void neSupprimePasUnFournisseurAvecSoumission() throws Exception {
         int id = creer("Avec soumission");
-        jdbc.sql("""
-                INSERT INTO appeloffres (appeloffresId, modeReglementId, etatId, natureId, appelOffreCode)
-                VALUES (900, 1, 1, 1, 'AO-900')""").update();
         jdbc.sql("INSERT INTO soumission (etatId, appelOffreReference, soumissionnaireReference) VALUES (48, 900, ?)").param(id).update();
         gestionnaire(DELETE, BASE + "/" + id, null).andExpect(status().isConflict())
                 .andExpect(jsonPath("$.code").value("GMP-FOURN-003"));

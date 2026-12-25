@@ -22,6 +22,7 @@ services:
       - ./db/provisoire/02_donnees_fictives.sql:/docker-entrypoint-initdb.d/02_donnees_fictives.sql:ro
       - ./db/scripts/000_schema_version.sql:/docker-entrypoint-initdb.d/10_000_schema_version.sql:ro
       - ./db/scripts/001_appels_offres_documents.sql:/docker-entrypoint-initdb.d/10_001_appels_offres_documents.sql:ro
+      - ./db/scripts/002_notifications.sql:/docker-entrypoint-initdb.d/10_002_notifications.sql:ro
       - ./db/provisoire/90_donnees_nouvelles_tables.sql:/docker-entrypoint-initdb.d/90_donnees_nouvelles_tables.sql:ro
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p${MYSQL_ROOT_PASSWORD:-root-dev}"]

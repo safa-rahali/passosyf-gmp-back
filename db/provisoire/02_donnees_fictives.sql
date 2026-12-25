@@ -87,7 +87,8 @@ INSERT INTO variables (variablesId, variablesLibelle, variablesValeur, variables
   (4, 'Ville_Nom', NULL, NULL, 'Tunis', NULL),
   (5, 'unite_montant_sources_financement', NULL, NULL, 'TND', NULL),
   (6, 'nombre_Heures', 48, 'h', NULL, NULL),
-  (7, 'lien_Portail', NULL, NULL, 'https://portail.exemple.test', NULL);
+  (7, 'lien_Portail', NULL, NULL, 'https://portail.exemple.test', NULL),
+  (8, 'comores_rcip', NULL, NULL, 'Organisme (exemple)', NULL);
 INSERT INTO variablestemplate (variablesId, variablesLibelle, variablesValeur, variablesSymbole, variablesContenu, variablesOrdre) VALUES
   (1, 'lot_avance_pourcentage', 20, '%', 'Avance maximale (valeur fictive)', 1),
   (2, 'marche_avenant_pourcentage', 20, '%', 'Avenant maximal (valeur fictive)', 2),
@@ -110,3 +111,24 @@ INSERT INTO commission (commissionReference, etatId, commissionIntitule, commiss
   (1, 40, 'Commission Travaux', 'Dépouillement des travaux', 101, '2026-01-05 09:00:00', 3),
   (2, 40, 'Commission Services', 'Dépouillement des services', 102, '2026-01-06 09:00:00', 2);
 INSERT INTO utilisateurscommission (commissionReference, utilisateursMatricule) VALUES (1, 102), (1, 103), (2, 104);
+
+-- États des plaintes (catégorie 17) et des clarifications et correspondances (103), identifiants lus dans l'ancien code.
+INSERT INTO etatcategorie (etatcategorieId, etatcategorieLibelle) VALUES (17, 'Plainte'), (103, 'Clarification et correspondance');
+INSERT INTO etat (etatId, etatLibelle, etatOrdre, etatcategorieId) VALUES
+  (90, 'Initié', 1, 17), (91, 'Pris en charge', 2, 17), (92, 'Recevable', 3, 17), (93, 'Non recevable', 4, 17),
+  (94, 'Décision', 5, 17), (95, 'Clôturé', 6, 17),
+  (96, 'Initié', 1, 103), (97, 'Pris en charge', 2, 103), (98, 'Traité', 3, 103), (99, 'Clôturé', 4, 103);
+INSERT INTO notification (notificationId, notificationLibelle, notificationActivation, notificationSuppression, notificationNomVariable) VALUES
+  (1, 'Avis AO', 1, 0, 'ajout_appel_offre'), (2, 'Annulation AO', 1, 0, 'annulation_appel_offre'),
+  (3, 'Clarification', 1, 0, 'ajout_clarification'), (4, 'Compte activé', 1, 0, 'activation_Compte'),
+  (5, 'Compte désactivé', 1, 0, 'desactivation_Compte'), (6, 'Attribution', 1, 0, 'attribution_appel_offre'),
+  (7, 'Non attribution', 1, 0, 'non_attribution_appel_offre'), (8, 'Relance', 1, 0, 'relance_document_manquant');
+INSERT INTO templatenotification (templateNotificationId, notificationId, templateNotificationDescription) VALUES
+  (1, 1, '<p>Bonjour,</p><p>#I publie l''appel d''offres #d : #n. Remise des offres avant le #c.</p><p><a href="#v">Consulter</a></p>'),
+  (2, 2, '<p>Bonjour,</p><p>L''appel d''offres #d (#n) est annulé.</p><p>#I</p>'),
+  (3, 3, '<p>Bonjour,</p><p>Une clarification a été ajoutée à l''appel d''offres #d.</p><p>#I</p>'),
+  (4, 4, '<p>Bonjour,</p><p>Votre compte est actif depuis le #d.</p><p>#I</p>'),
+  (5, 5, '<p>Bonjour,</p><p>Votre compte est désactivé depuis le #d.</p><p>#I</p>'),
+  (6, 6, '<p>Bonjour,</p><p>L''appel d''offres #d (#p) vous est attribué, contrat #n.</p><p>#I</p>'),
+  (7, 7, '<p>Bonjour,</p><p>L''appel d''offres #d (#p) ne vous est pas attribué.</p><p>#I</p>'),
+  (8, 8, '<p>Bonjour,</p><p>Documents manquants pour l''appel d''offres #d : #c</p><p>#I</p>');

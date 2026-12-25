@@ -40,6 +40,12 @@ Liste unique, à traiter une fois tous les lots réalisés (consigne du 25/12/20
 | N10 | Le document de décision est-il obligatoire pour la liste rouge ? | Non bloquant : il se dépose après l'inscription. | 3 |
 | N11 | Qui voit quels AO ? L'ancien code ne lisait que le plan PPM 75. | Autorités attribuées par l'administrateur ; rien sans attribution. | 3 |
 | N12 | Comment les dossiers PPM arrivent-ils dans GMP ? | Copie importée par requête, en attendant une API ou Kafka. | 3 |
+| N13 | Quels contenus GMP doit-il modérer pour e-Procurement (Q8) ? | Aucune modération n'existe dans l'ancien code : rien n'est construit avant la réponse. | 4 |
+| N14 | Prévenir le fournisseur par e-mail d'une réponse à sa plainte ou à sa correspondance ? | Non, comme avant : il la lit sur le portail. | 4 |
+| N15 | Le demandeur d'une clarification n'est pas enregistré dans GMP. Faut-il l'afficher ? | Non : la réponse va à tous les invités, sans nommer personne. | 4 |
+| N16 | Une plainte sans appel d'offres n'a pas de périmètre. Qui la traite ? | L'administrateur seul. | 4 |
+| N17 | L'objet des e-mails est limité à 20 caractères par l'ancienne table. L'allonger ? | Oui, à 100, par script, si le dump confirme cette longueur. | 4 |
+| N18 | Comment e-Procurement dépose-t-il ses demandes ? | Par la base partagée comme avant, puis par une API dédiée à définir ensemble. | 4 |
 
 ## À vérifier sur le dump
 

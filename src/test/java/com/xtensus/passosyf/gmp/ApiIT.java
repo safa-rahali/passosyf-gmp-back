@@ -38,6 +38,9 @@ public abstract class ApiIT {
         registre.add("gmp.ged.url", ALFRESCO::url);
         registre.add("gmp.ged.utilisateur", () -> "test");
         registre.add("gmp.ged.mot-de-passe", () -> "test");
+        registre.add("spring.mail.host", () -> "smtp.invalid");
+        registre.add("gmp.notifications.expediteur", () -> "gmp@gmp.test");
+        registre.add("gmp.notifications.envoi", () -> "1d");
     }
 
     @MockitoBean

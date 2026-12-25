@@ -1,5 +1,6 @@
 package com.xtensus.passosyf.gmp.fournisseurs.application;
 
+import com.xtensus.passosyf.gmp.fournisseurs.CompteFournisseurChange;
 import com.xtensus.passosyf.gmp.fournisseurs.Fournisseurs;
 import com.xtensus.passosyf.gmp.fournisseurs.domain.Exclusion;
 import com.xtensus.passosyf.gmp.fournisseurs.domain.IdentiteFournisseur;
@@ -14,6 +15,7 @@ import java.time.LocalDate;
 import java.util.Collection;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -27,6 +29,7 @@ public class FournisseurService implements Fournisseurs {
     private final ExclusionJdbc exclusions;
     private final Referentiels referentiels;
     private final Journal journal;
+    private final ApplicationEventPublisher evenements;
     private final Horloge horloge;
 
     /** @param exclu en liste rouge aujourd'hui */
@@ -87,6 +90,7 @@ public class FournisseurService implements Fournisseurs {
     public Fiche changerCompte(int id, boolean actif) {
         Fiche fiche = obtenir(id);
         fournisseurs.changerCompte(id, actif);
+        evenements.publishEvent(new CompteFournisseurChange(id, actif));
         journal.tracer(ActionJournal.MODIFICATION, (actif ? "Activation" : "Désactivation") + " du compte fournisseur : "
                 + fiche.identite().raisonSociale());
         return obtenir(id);

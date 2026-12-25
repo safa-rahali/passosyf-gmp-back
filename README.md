@@ -17,10 +17,11 @@ Le front Angular se trouve dans le dépôt `passosyf-gmp-front`.
 - Lot 1 (paramétrage) : [`docs/lot-1-parametrage.md`](docs/lot-1-parametrage.md)
 - Lot 2 (fournisseurs, commissions) : [`docs/lot-2-fournisseurs-commissions.md`](docs/lot-2-fournisseurs-commissions.md)
 - Lot 3 (appels d'offres, documents) : [`docs/lot-3-appels-offres-documents.md`](docs/lot-3-appels-offres-documents.md)
+- Lot 4 (échanges, notifications) : [`docs/lot-4-echanges-notifications.md`](docs/lot-4-echanges-notifications.md)
 - Questions et remarques à traiter : [`docs/questions-et-remarques.md`](docs/questions-et-remarques.md)
 - Recette : [`docs/deploiement-recette.md`](docs/deploiement-recette.md)
 
-**État : lot 3 développé sur une base provisoire.** Le dump de GMP est attendu : voir [`db/provisoire`](db/provisoire/README.md). Rien n'est fusionné dans `main` avant.
+**État : lot 4 développé sur une base provisoire.** Le dump de GMP est attendu : voir [`db/provisoire`](db/provisoire/README.md). Rien n'est fusionné dans `main` avant.
 
 ## Modules
 

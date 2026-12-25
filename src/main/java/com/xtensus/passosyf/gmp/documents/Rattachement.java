@@ -8,7 +8,8 @@ public record Rattachement(Type type, int id) {
         APPEL_OFFRES("documentAppelOffreId", 1, "AppelOffre"),
         LISTE_ROUGE("documentSoumissionnaireblacklist", null, "ListeRouge"),
         FOURNISSEUR("documentSoumissionnaire", null, "Fournisseur"),
-        CLARIFICATION("documentAppelOffreClarId", 5, "Clarification"),
+        // Les trois suivants : un message de l'échange, et non l'échange lui-même.
+        CLARIFICATION("correspondanceClrHisId", 5, "Clarification"),
         PLAINTE("documentPlainteId", 4, "Plainte"),
         CORRESPONDANCE("correspondanceClrHisId", 6, "Correspondance");
 

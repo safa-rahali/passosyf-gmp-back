@@ -4,8 +4,19 @@ spring:
     url: jdbc:mysql://localhost:3306/gmp
     username: ${GMP_DB_USER:gmp}
     password: ${GMP_DB_PASSWORD:gmp-dev}
+  # Mailpit local : http://localhost:8025
+  mail:
+    host: localhost
+    port: 1025
+    properties:
+      mail.smtp.auth: false
+      mail.smtp.starttls.enable: false
+      mail.smtp.starttls.required: false
 # Alfresco local : docker compose --profile ged up -d
 gmp:
+  notifications:
+    expediteur: gmp@passosyf.test
+    envoi: 5s
   ged:
     url: ${GMP_GED_URL:http://localhost:8280/alfresco}
     utilisateur: ${GMP_GED_UTILISATEUR:admin}
