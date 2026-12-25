@@ -46,6 +46,12 @@ class SuiviExecutionService implements SuiviExecution {
 
     @Override
     @Transactional(readOnly = true)
+    public List<ReceptionLot> receptions(int marcheId) {
+        return suivi.receptions(marcheId);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
     public Optional<BigDecimal> parametre(int appelOffresId, String libelle) {
         return appelsOffres.parametres(appelOffresId).stream().filter(p -> libelle.equals(p.libelle())).map(ParametreAppelOffres::valeur)
                 .filter(Objects::nonNull).findFirst();
@@ -92,6 +98,18 @@ class SuiviExecutionService implements SuiviExecution {
     @Override
     public void changerEtatLot(int lotId, int etatOrdre) {
         suivi.changerEtatLot(lotId, referentiels.etat(CategorieEtat.LOT, etatOrdre));
+    }
+
+    @Override
+    public void receptionnerProvisoirement(int lotId, LocalDate date, int ecartJours) {
+        suivi.receptionnerProvisoirement(lotId, date, ecartJours);
+        changerEtatLot(lotId, RECEPTION_PROVISOIRE);
+    }
+
+    @Override
+    public void receptionnerDefinitivement(int lotId, LocalDate date) {
+        suivi.receptionnerDefinitivement(lotId, date);
+        changerEtatLot(lotId, RECEPTION_DEFINITIVE);
     }
 
     @Override

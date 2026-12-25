@@ -120,6 +120,8 @@ public final class CatalogueReferentiels {
             de("priorites", "Priorité", "priorite", "prioriteId").tri("prioriteOrdre, prioriteId")
                     .libelle("prioritelibelle", 45).entier("ordre", "prioriteOrdre", "Ordre")
                     .utilise("intervention", "prioriteId").fin(),
+            de("statuts-intervention", "Statut d'intervention", "status", "statusId")
+                    .libelle("statusLibelle", 45).utilise("intervention", "statusid").fin(),
             // Échanges
             de("categories-plainte", "Catégorie de plainte", "categorieplainte", "categoriePlainteId")
                     .libelle("categoriePlainteLibelle", 254).utilise("plainte", "categoriePlainteId").fin(),

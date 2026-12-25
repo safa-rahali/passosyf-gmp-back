@@ -27,7 +27,8 @@ public abstract class ContratIT extends ApiIT {
 
     @AfterEach
     void nettoyer() {
-        for (String table : List.of("gmp_document_lien", "gmp_avenant", "gmp_caution", "gmp_avance", "gmp_facture_ligne", "fichesuivitechnique", "ordreservice",
+        for (String table : List.of("gmp_document_lien", "ficheintervention", "intervention", "periodegrantie", "pvmarche",
+                "gmp_avenant", "gmp_caution", "gmp_avance", "gmp_facture_ligne", "fichesuivitechnique", "ordreservice",
                 "pv", "cautiondefinitive", "avance", "ligneficheverificationfacture", "ficheverificationfacture")) {
             jdbc.sql("DELETE FROM " + table).update();
         }
@@ -39,7 +40,9 @@ public abstract class ContratIT extends ApiIT {
                        phaseDateFinalisationSystem = NULL, phaseDateValidationReelle = NULL, phaseDateValidationSystem = NULL,
                        phasePenaliteRetardNombreJours = NULL WHERE appelOffreReference = 902""").update();
         jdbc.sql("UPDATE phase SET phaseDureeExecution = 120 WHERE phaseReference = 911").update();
-        jdbc.sql("UPDATE lot SET etatId = 10, marcheReference = NULL, contratDureeGarantie = NULL WHERE appelOffreReference = 902").update();
+        jdbc.sql("""
+                UPDATE lot SET etatId = 10, marcheReference = NULL, contratDureeGarantie = NULL,
+                       lotDateReceptionProvisoire = NULL, lotDateReceptionDefinitive = NULL, lotTotalPenaliteRetard = NULL WHERE appelOffreReference = 902""").update();
         jdbc.sql("UPDATE appeloffres SET etatId = 8 WHERE appeloffresId = 902").update();
         for (String table : List.of("gmp_marche_phase", "gmp_marche", "marche")) {
             jdbc.sql("DELETE FROM " + table).update();

@@ -77,6 +77,7 @@ INSERT INTO typelettre (typeLettreId, typeLettreLibelle) VALUES (1, 'Lettre d''a
 INSERT INTO typeficheverificationfacture (typeFicheVerificationFactureId, typeFicheVerificationFactureLibelle) VALUES
   (1, 'Facture type 1'), (2, 'Facture type 2');
 INSERT INTO typeintervention (typeInterventionId, typeInterventionLibelle) VALUES (1, 'Réparation');
+INSERT INTO status (statusId, statusLibelle) VALUES (1, 'Ouverte'), (2, 'En cours'), (3, 'Résolue');
 INSERT INTO priorite (prioriteId, prioritelibelle, prioriteOrdre) VALUES (1, 'Haute', 1), (2, 'Normale', 2);
 INSERT INTO categorieplainte (categoriePlainteId, categoriePlainteLibelle) VALUES (1, 'Procédure');
 

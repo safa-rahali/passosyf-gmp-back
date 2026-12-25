@@ -2,6 +2,7 @@ package com.xtensus.passosyf.gmp.appelsoffres.infrastructure;
 
 import com.xtensus.passosyf.gmp.appelsoffres.SuiviExecution.LotMarche;
 import com.xtensus.passosyf.gmp.appelsoffres.SuiviExecution.PhaseMarche;
+import com.xtensus.passosyf.gmp.appelsoffres.SuiviExecution.ReceptionLot;
 import com.xtensus.passosyf.gmp.appelsoffres.SuiviExecution.SaisieAvenant;
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -45,6 +46,22 @@ public class SuiviExecutionJdbc {
                         FROM phase p JOIN lot l ON l.lotReference = p.lotReference JOIN etat e ON e.etatId = p.etatId
                         WHERE l.marcheReference = :id ORDER BY p.phaseNumOrdre, p.phaseReference""")
                 .param("id", marcheId).query(PhaseMarche.class).list();
+    }
+
+    public List<ReceptionLot> receptions(int marcheId) {
+        return jdbc.sql("""
+                        SELECT lotReference AS lotId, DATE(lotDateReceptionProvisoire) AS provisoire, DATE(lotDateReceptionDefinitive) AS definitive,
+                               contratDureeGarantie AS garantieJours
+                        FROM lot WHERE marcheReference = :id""").param("id", marcheId).query(ReceptionLot.class).list();
+    }
+
+    public void receptionnerProvisoirement(int lotId, LocalDate date, int ecartJours) {
+        jdbc.sql("UPDATE lot SET lotDateReceptionProvisoire = :date, lotTotalPenaliteRetard = :ecart WHERE lotReference = :id")
+                .param("date", date).param("ecart", ecartJours).param("id", lotId).update();
+    }
+
+    public void receptionnerDefinitivement(int lotId, LocalDate date) {
+        jdbc.sql("UPDATE lot SET lotDateReceptionDefinitive = :date WHERE lotReference = :id").param("date", date).param("id", lotId).update();
     }
 
     public void demarrer(int phaseId, LocalDate date) {

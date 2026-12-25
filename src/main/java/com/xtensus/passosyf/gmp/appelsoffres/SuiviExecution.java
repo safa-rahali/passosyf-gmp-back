@@ -13,6 +13,9 @@ public interface SuiviExecution {
     int EN_COURS = 2;
     int FINALISE = 3;
     int VALIDE = 4;
+    /** Lots seulement. */
+    int RECEPTION_PROVISOIRE = 5;
+    int RECEPTION_DEFINITIVE = 6;
 
     /** @param avenant l'ancienne application range un avenant parmi les lots du contrat */
     record LotMarche(int id, Integer numero, String code, String libelle, String objet, boolean avenant, int secteurId, int tvaId,
@@ -28,6 +31,10 @@ public interface SuiviExecution {
                        LocalDate dateValidation, Integer ecartJours) {
     }
 
+    /** @param garantieJours période de garantie prévue au contrat ; vide pour un avenant */
+    record ReceptionLot(int lotId, LocalDate provisoire, LocalDate definitive, Integer garantieJours) {
+    }
+
     record SaisieAvenant(String code, String libelle, String objet, int secteurId, int tvaId, Integer dureeExecution, BigDecimal montantHt,
                          BigDecimal montantTtc) {
     }
@@ -38,6 +45,8 @@ public interface SuiviExecution {
     List<LotMarche> lots(int marcheId);
 
     List<PhaseMarche> phases(int marcheId);
+
+    List<ReceptionLot> receptions(int marcheId);
 
     /** Paramètre propre à l'appel d'offres, par exemple {@code marche_avenant_pourcentage}. */
     Optional<BigDecimal> parametre(int appelOffresId, String libelle);
@@ -59,6 +68,11 @@ public interface SuiviExecution {
     void changerEtatPhase(int phaseId, int etatOrdre);
 
     void changerEtatLot(int lotId, int etatOrdre);
+
+    /** @param ecartJours total des jours de retard du lot, négatif comme l'écart d'une phase */
+    void receptionnerProvisoirement(int lotId, LocalDate date, int ecartJours);
+
+    void receptionnerDefinitivement(int lotId, LocalDate date);
 
     AvenantCree creerAvenant(int appelOffresId, int marcheId, int numero, SaisieAvenant saisie);
 

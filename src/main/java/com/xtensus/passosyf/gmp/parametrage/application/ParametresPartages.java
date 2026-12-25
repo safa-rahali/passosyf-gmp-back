@@ -19,7 +19,12 @@ class ParametresPartages implements Parametres {
 
     @Override
     public BigDecimal regle(String code) {
-        return trouver(code).map(ParametreGeneral::valeur).orElseThrow(() -> ErreursParametrage.regleNonRenseignee(code));
+        return regleFacultative(code).orElseThrow(() -> ErreursParametrage.regleNonRenseignee(code));
+    }
+
+    @Override
+    public Optional<BigDecimal> regleFacultative(String code) {
+        return trouver(code).map(ParametreGeneral::valeur);
     }
 
     @Override

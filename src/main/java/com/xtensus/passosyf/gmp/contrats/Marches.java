@@ -11,6 +11,9 @@ public interface Marches {
     int EN_COURS = 2;
     int FINALISE = 3;
     int VALIDE = 4;
+    int RECEPTION_PROVISOIRE = 5;
+    int RECEPTION_DEFINITIVE = 6;
+    int CLOTURE = 7;
 
     /**
      * @param etatOrdre rang de l'état : 1 signé, 2 en cours, 3 finalisé, 4 validé, puis réceptions et clôture

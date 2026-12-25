@@ -28,6 +28,10 @@ Liste unique, à traiter une fois tous les lots réalisés (consigne du 25/12/20
 | Q19, Q20 | Avenants numérotés, plafond cumulé sur le montant HT initial du contrat | 7 |
 | Q17 | Avances cumulées par lot, plafonnées au taux de l'appel d'offres | 8 |
 | Q18 | Avance : même part du HT et du TTC du lot, sans double TVA | 8 |
+| Q21, Q22 | Pénalité en pour mille du TTC de la phase, plafonnée ; seuls les retards comptent | 9 |
+| Q23 | Taux de retenue de garantie séparé, à fournir ; décompte non calculé tant qu'il manque | 9 |
+| Q24 | Réception définitive après la garantie, sauf dérogation motivée de l'administrateur | 9 |
+| Q25 | Aucun montant hérité recalculé ; requête de contrôle fournie | 9 |
 | Q32 | Anciens documents Alfresco listés sans téléchargement | 3 |
 | Q31 | Ni sauvegarde ni restauration depuis l'application, comptes dans Keycloak | 0, 1 |
 
@@ -73,6 +77,11 @@ Liste unique, à traiter une fois tous les lots réalisés (consigne du 25/12/20
 | N36 | La caution d'avenant se calcule-t-elle sur le contrat ou sur l'avenant ? | Sur le montant du contrat, comme avant. | 8 |
 | N37 | Quels sont les vrais états des factures et des avances ? | « Projet », « Approuvée », « Payée » et « Demandée », « Accordée », à vérifier sur le dump. | 8 |
 | N38 | Une caution d'avance exige-t-elle une avance déjà saisie ? | Non, comme avant. | 8 |
+| N39 | La garantie se compte-t-elle en jours ou en mois ? L'ancienne application emploie les deux pour la même donnée. | En jours, comme dans l'écran du contrat. | 9 |
+| N40 | Quand la retenue de garantie est-elle rendue au titulaire ? L'ancien code ne le prévoyait pas. | Rien n'est prévu : elle reste déduite du décompte. | 9 |
+| N41 | Les factures déjà établies doivent-elles être déduites du décompte ? L'ancien écran ne le faisait pas. | Le solde garde l'ancien calcul ; une ligne « Reste après factures » s'ajoute. | 9 |
+| N42 | Les taux du décompte sont-ils communs à tous les contrats ? | Oui, comme avant : un changement de taux modifie tous les décomptes affichés. | 9 |
+| N43 | Le décompte doit-il être figé et enregistré ? La table `decomptedefinitif` existe mais l'ancien code ne la remplit pas. | Non : il est recalculé à chaque lecture. | 9 |
 
 ## À vérifier sur le dump
 
@@ -85,4 +94,5 @@ Liste unique, à traiter une fois tous les lots réalisés (consigne du 25/12/20
 - Libellés des 11 états secondaires du dépouillement, et numérotation automatique de `detailfinancier`.
 - Codes de contrat en double : `SELECT TRIM(marcheContratCode), COUNT(*) FROM marche GROUP BY 1 HAVING COUNT(*) > 1`.
 - Montants attribués des contrats de plusieurs lots : l'ancien calcul ajoutait à chaque lot le total des lots précédents. Les contrats existants sont à contrôler (voir `docs/lot-6-contrats.md`).
+- Table `status` (statuts d'intervention) : contenu réel, aujourd'hui remplacé par des valeurs fictives.
 - Durée prévue des phases (`phaseDureeExecution`) : remplie ou non dans la base réelle ?

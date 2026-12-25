@@ -23,7 +23,11 @@ public record Rattachement(Type type, int id) {
         PHASE("Phase"),
         CAUTION("Caution"),
         AVANCE("Avance"),
-        FACTURE("Facture");
+        FACTURE("Facture"),
+        PV_LOT("PvLot"),
+        PV_MARCHE("PvMarche"),
+        INTERVENTION("Intervention"),
+        FICHE_INTERVENTION("FicheIntervention");
 
         private final String colonne;
         private final Integer categorieId;

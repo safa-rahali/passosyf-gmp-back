@@ -11,6 +11,9 @@ public interface Parametres {
     /** Valeur d'une règle de gestion ; erreur métier claire si elle n'est pas renseignée. */
     BigDecimal regle(String code);
 
+    /** Comme {@link #regle}, pour un calcul qui s'affiche sans la valeur. */
+    Optional<BigDecimal> regleFacultative(String code);
+
     LocalDate dateRegle(String code);
 
     /** Contenu d'un paramètre général (en-têtes, lien du portail). */

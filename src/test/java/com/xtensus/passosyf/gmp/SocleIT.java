@@ -66,6 +66,6 @@ class SocleIT {
     @Test
     void lesScriptsSontSuivis() {
         assertThat(jdbc.sql("SELECT version FROM gmp_schema_version ORDER BY version").query(String.class).list())
-                .containsExactly("000", "001", "002", "003", "004", "005", "006");
+                .containsExactly("000", "001", "002", "003", "004", "005", "006", "007");
     }
 }

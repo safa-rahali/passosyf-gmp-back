@@ -104,3 +104,10 @@ INSERT INTO resultat (resultatReference, soumissionReference, resultatType, resu
 INSERT INTO gmp_depouillement (appel_offres_id, ordre, ouvert_le, ouvert_par) VALUES (902, 'ATF', '2026-05-02 10:00:00', 'exemple');
 INSERT INTO gmp_decision_lot (lot_id, resultat_id, decide_le, decide_par) VALUES
   (911, 911, '2026-05-20 10:00:00', 'exemple'), (912, 912, '2026-05-20 10:00:00', 'exemple'), (913, 913, '2026-05-20 10:00:00', 'exemple');
+
+-- Taux du décompte (valeurs fictives).
+UPDATE gmp_parametre SET valeur = 10 WHERE code = 'retenue_garantie_pourcentage';
+UPDATE gmp_parametre SET valeur = 25 WHERE code = 'retenue_source_tva_pourcentage';
+UPDATE gmp_parametre SET valeur = 1.5 WHERE code = 'retenue_source_impot_pourcentage';
+UPDATE gmp_parametre SET valeur = 1 WHERE code = 'penalite_retard_jour_pour_mille';
+UPDATE gmp_parametre SET valeur = 5 WHERE code = 'penalite_retard_plafond_pourcentage';
