@@ -68,6 +68,11 @@ public class ReferentielJdbc {
         return false;
     }
 
+    public Optional<Integer> etat(int categorieId, int ordre) {
+        return jdbc.sql("SELECT MIN(etatId) FROM etat WHERE etatcategorieId = :categorie AND etatOrdre = :ordre")
+                .param("categorie", categorieId).param("ordre", ordre).query(Integer.class).optional();
+    }
+
     private static String selection(Referentiel ref) {
         return "SELECT * FROM " + ref.table();
     }

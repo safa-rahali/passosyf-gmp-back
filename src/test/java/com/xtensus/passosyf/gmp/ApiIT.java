@@ -40,7 +40,7 @@ public abstract class ApiIT {
 
     protected ResultActions appeler(String role, HttpMethod methode, String chemin, String corps) throws Exception {
         var requete = request(methode, chemin)
-                .with(jwt().jwt(j -> j.claim("preferred_username", role.toLowerCase()).claim("name", "Test " + role))
+                .with(jwt().jwt(j -> j.subject(role.toLowerCase()).claim("preferred_username", role.toLowerCase()).claim("name", "Test " + role))
                         .authorities(new SimpleGrantedAuthority("ROLE_" + role)));
         if (corps != null) {
             requete.contentType(MediaType.APPLICATION_JSON).content(corps);

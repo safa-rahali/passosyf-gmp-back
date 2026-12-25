@@ -3,9 +3,22 @@
 -- l'ancienne application sont repris, car les règles en dépendent.
 SET NAMES utf8mb4;
 
-INSERT INTO etatcategorie (etatcategorieId, etatcategorieLibelle) VALUES (13, 'Éléments paramétrables');
+-- États : le code hérité les lit par catégorie et ordre, parfois par identifiant. Libellés déduits de l'usage.
+INSERT INTO etatcategorie (etatcategorieId, etatcategorieLibelle) VALUES
+  (1, 'Appel d''offres'), (2, 'Lot'), (3, 'Phase'), (4, 'Marché'), (6, 'Avance'), (8, 'Caution'), (9, 'Soumission'),
+  (10, 'Commission'), (12, 'Facture'), (13, 'Éléments paramétrables'), (14, 'Compte fournisseur'), (15, 'Fournisseur');
 INSERT INTO etat (etatId, etatLibelle, etatOrdre, etatcategorieId) VALUES
-  (67, 'Actif', 1, 13), (68, 'Inactif', 2, 13);
+  (1, 'Créé', 1, 1), (2, 'Commission affectée', 2, 1), (3, 'Publié', 3, 1), (4, 'Annulé', 8, 1),
+  (5, 'En dépouillement', 4, 1), (7, 'Dépouillement validé', 5, 1), (8, 'Dépouillé', 6, 1), (9, 'Contrat conclu', 7, 1),
+  (10, 'Créé', 1, 2), (11, 'En cours', 2, 2), (12, 'Finalisé', 3, 2), (13, 'Validé', 4, 2),
+  (14, 'Réceptionné provisoirement', 5, 2), (15, 'Réceptionné définitivement', 6, 2),
+  (16, 'Créée', 1, 3), (17, 'En cours', 2, 3), (18, 'Finalisée', 3, 3), (19, 'Validée', 4, 3),
+  (21, 'Signé', 1, 4), (22, 'En cours', 2, 4), (23, 'Finalisé', 3, 4), (24, 'Validé', 4, 4),
+  (25, 'Réceptionné provisoirement', 5, 4), (26, 'Réceptionné définitivement', 6, 4), (27, 'Clôturé', 7, 4),
+  (28, 'Résilié', 8, 4), (30, 'Demandée', 1, 6), (31, 'Accordée', 2, 6), (33, 'Demandée', 1, 8), (34, 'Reçue', 2, 8),
+  (40, 'Créée', 1, 10), (44, 'Créée', 1, 12), (48, 'Déposée', 1, 9),
+  (67, 'Actif', 1, 13), (68, 'Inactif', 2, 13), (69, 'Inactif', 1, 14), (71, 'Actif', 2, 14),
+  (86, 'État 86', 1, 15), (87, 'État 87', 2, 15);
 
 INSERT INTO typemarche (typeMarcheId, typeMarcheLibelle, typeMarcheAcronyme, typeMarcheDescription, typeMarcheOrdre, etatId) VALUES
   (1, 'Travaux', 'TRX', 'Marchés de travaux', 1, 67), (2, 'Fournitures', 'FRN', 'Marchés de fournitures', 2, 67),
@@ -71,3 +84,19 @@ INSERT INTO variablestemplate (variablesId, variablesLibelle, variablesValeur, v
   (3, 'marche_caution_pourcentage', 10, '%', 'Caution définitive maximale (valeur fictive)', 3),
   (4, 'avance_caution_pourcentage', 100, '%', 'Caution d''avance maximale (valeur fictive)', 4),
   (5, 'avenant_caution_pourcentage', 10, '%', 'Caution d''avenant maximale (valeur fictive)', 5);
+
+INSERT INTO utilisateurs (utilisateursMatricule, utilisateursNom, utilisateursPrenom, utilisateursLogin) VALUES
+  (101, 'Exemple', 'Amina', 'commission.gmp'), (102, 'Exemple', 'Karim', NULL), (103, 'Exemple', 'Leila', NULL),
+  (104, 'Exemple', 'Sami', NULL);
+INSERT INTO soumissionnaire (soumissionnaireReference, soumissionnaireRaisonSociale, soumissionnaireMatriculeFiscale,
+    soumissionnaireNom, soumissionnairePrenom, soumissionnaireMailEntreprise, formeJuridiqueId, soumissionnairePays,
+    soumissionnaireGouvernorat, soumissionnaireVille, etatId, soumissionnaireEtatCompte) VALUES
+  (1, 'Fournisseur Alpha (exemple)', 'EX0000001', 'Alpha', 'Test', 'contact@alpha.exemple.test', 1, 1, 1, 1, 87, 71),
+  (2, 'Fournisseur Beta (exemple)', 'EX0000002', 'Beta', 'Test', 'contact@beta.exemple.test', 2, 1, 2, 2, 87, 71),
+  (3, 'Fournisseur Gamma (exemple)', 'EX0000003', 'Gamma', 'Test', 'contact@gamma.exemple.test', 1, 1, 1, 1, 87, 71);
+INSERT INTO soumissionnairetypemarche (soumissionnaireId, typeMarcheId) VALUES (1, 1), (1, 2), (2, 1), (3, 1);
+INSERT INTO commission (commissionReference, etatId, commissionIntitule, commissionObjet, commisssionPresidentMatricule,
+    commissionDateCreation, commissionNbrMembres) VALUES
+  (1, 40, 'Commission Travaux', 'Dépouillement des travaux', 101, '2026-01-05 09:00:00', 3),
+  (2, 40, 'Commission Services', 'Dépouillement des services', 102, '2026-01-06 09:00:00', 2);
+INSERT INTO utilisateurscommission (commissionReference, utilisateursMatricule) VALUES (1, 102), (1, 103), (2, 104);
