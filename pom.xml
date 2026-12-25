@@ -24,6 +24,7 @@
         <springdoc.version>3.2.0</springdoc.version>
         <!-- Mockito s'attache comme agent Java : déclaré explicitement (JDK 21+) -->
         <argLine>-XX:+EnableDynamicAgentLoading</argLine>
+        <ordre.tests>alphabetical</ordre.tests>
     </properties>
 
     <dependencyManagement>
@@ -155,6 +156,10 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-failsafe-plugin</artifactId>
+                <configuration>
+                    <!-- Même ordre sur tous les postes et dans la CI -->
+                    <runOrder>${ordre.tests}</runOrder>
+                </configuration>
                 <executions>
                     <execution>
                         <goals>
