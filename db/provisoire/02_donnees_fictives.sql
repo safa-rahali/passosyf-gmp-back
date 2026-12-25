@@ -16,7 +16,7 @@ INSERT INTO etat (etatId, etatLibelle, etatOrdre, etatcategorieId) VALUES
   (21, 'Signé', 1, 4), (22, 'En cours', 2, 4), (23, 'Finalisé', 3, 4), (24, 'Validé', 4, 4),
   (25, 'Réceptionné provisoirement', 5, 4), (26, 'Réceptionné définitivement', 6, 4), (27, 'Clôturé', 7, 4),
   (28, 'Résilié', 8, 4), (30, 'Demandée', 1, 6), (31, 'Accordée', 2, 6), (33, 'Demandée', 1, 8), (34, 'Reçue', 2, 8),
-  (40, 'Créée', 1, 10), (44, 'Créée', 1, 12), (48, 'Déposée', 1, 9),
+  (40, 'Créée', 1, 10), (44, 'Projet', 1, 12), (45, 'Approuvée', 2, 12), (46, 'Payée', 3, 12), (48, 'Déposée', 1, 9),
   (67, 'Actif', 1, 13), (68, 'Inactif', 2, 13), (69, 'Inactif', 1, 14), (71, 'Actif', 2, 14),
   (86, 'État 86', 1, 15), (87, 'État 87', 2, 15);
 

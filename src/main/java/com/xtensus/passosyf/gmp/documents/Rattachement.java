@@ -20,7 +20,10 @@ public record Rattachement(Type type, int id) {
         ORDRE_SERVICE("OrdreService"),
         FICHE_SUIVI("FicheSuivi"),
         // Procès-verbal de validation de la phase.
-        PHASE("Phase");
+        PHASE("Phase"),
+        CAUTION("Caution"),
+        AVANCE("Avance"),
+        FACTURE("Facture");
 
         private final String colonne;
         private final Integer categorieId;

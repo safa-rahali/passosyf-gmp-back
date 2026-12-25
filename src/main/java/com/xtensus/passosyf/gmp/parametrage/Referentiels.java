@@ -1,6 +1,7 @@
 package com.xtensus.passosyf.gmp.parametrage;
 
 import java.math.BigDecimal;
+import java.util.List;
 import java.util.Optional;
 
 /** Référentiels vus des autres modules. */
@@ -17,4 +18,10 @@ public interface Referentiels {
 
     /** Identifiant d'un état, désigné comme dans l'ancienne application par sa catégorie et son ordre. */
     int etat(CategorieEtat categorie, int ordre);
+
+    record Etat(int id, String libelle, int ordre) {
+    }
+
+    /** États d'une catégorie, dans leur ordre. */
+    List<Etat> etats(CategorieEtat categorie);
 }

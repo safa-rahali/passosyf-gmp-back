@@ -1,5 +1,6 @@
 package com.xtensus.passosyf.gmp.parametrage.infrastructure;
 
+import com.xtensus.passosyf.gmp.parametrage.Referentiels;
 import com.xtensus.passosyf.gmp.parametrage.domain.Referentiel;
 import com.xtensus.passosyf.gmp.parametrage.domain.Referentiel.Champ;
 import com.xtensus.passosyf.gmp.parametrage.domain.Referentiel.TypeChamp;
@@ -71,6 +72,11 @@ public class ReferentielJdbc {
     public Optional<Integer> etat(int categorieId, int ordre) {
         return jdbc.sql("SELECT MIN(etatId) FROM etat WHERE etatcategorieId = :categorie AND etatOrdre = :ordre")
                 .param("categorie", categorieId).param("ordre", ordre).query(Integer.class).optional();
+    }
+
+    public List<Referentiels.Etat> etats(int categorieId) {
+        return jdbc.sql("SELECT etatId AS id, etatLibelle AS libelle, etatOrdre AS ordre FROM etat WHERE etatcategorieId = :id ORDER BY etatOrdre, etatId")
+                .param("id", categorieId).query(Referentiels.Etat.class).list();
     }
 
     private static String selection(Referentiel ref) {

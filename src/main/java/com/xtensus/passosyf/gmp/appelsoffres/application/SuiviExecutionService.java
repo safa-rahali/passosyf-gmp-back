@@ -80,6 +80,11 @@ class SuiviExecutionService implements SuiviExecution {
     }
 
     @Override
+    public void noterAcomptes(int phaseId, BigDecimal pourcentage) {
+        suivi.noterAcomptes(phaseId, pourcentage);
+    }
+
+    @Override
     public void changerEtatPhase(int phaseId, int etatOrdre) {
         suivi.changerEtatPhase(phaseId, referentiels.etat(CategorieEtat.PHASE, etatOrdre));
     }

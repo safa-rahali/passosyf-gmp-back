@@ -70,6 +70,11 @@ public class SuiviExecutionJdbc {
                 .param("date", date).param("saisie", saisie).param("ecart", ecartJours).param("id", phaseId).update();
     }
 
+    public void noterAcomptes(int phaseId, BigDecimal pourcentage) {
+        jdbc.sql("UPDATE phase SET phasePourcentagePaiementAcompte = :pourcentage WHERE phaseReference = :id")
+                .param("pourcentage", pourcentage).param("id", phaseId).update();
+    }
+
     public void changerEtatPhase(int phaseId, int etatId) {
         jdbc.sql("UPDATE phase SET etatId = :etat WHERE phaseReference = :id").param("etat", etatId).param("id", phaseId).update();
     }

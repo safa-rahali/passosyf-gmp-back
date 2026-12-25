@@ -97,7 +97,7 @@ public class AvenantsService {
         Erreurs.REFERENCE.si(!referentiels.existe("secteurs-activite", s.secteurId()));
         PlafondAvenants plafond = execution.plafond(marche);
         Erreurs.PARAMETRE.si(plafond.plafondHt() == null);
-        BigDecimal ht = ExecutionService.part(marche.montantHt(), s.pourcentage());
+        BigDecimal ht = Montants.part(marche.montantHt(), s.pourcentage());
         Erreurs.PLAFOND.si(execution.phasesAvenant(marche.id(), lotId).add(ht).compareTo(plafond.plafondHt()) > 0);
         return new SaisieAvenant(code, s.libelle().strip(), s.objet().strip(), s.secteurId(), s.tvaId(), s.dureeExecution(), ht,
                 Montants.ttc(ht, taux));

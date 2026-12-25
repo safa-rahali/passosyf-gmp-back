@@ -6,6 +6,8 @@ import com.xtensus.passosyf.gmp.appelsoffres.SuiviExecution.PhaseMarche;
 import com.xtensus.passosyf.gmp.contrats.Marches;
 import com.xtensus.passosyf.gmp.contrats.Marches.Marche;
 import com.xtensus.passosyf.gmp.contrats.Marches.MontantPhase;
+import com.xtensus.passosyf.gmp.execution.CautionsDefinitives;
+import com.xtensus.passosyf.gmp.execution.LotsExecutes;
 import com.xtensus.passosyf.gmp.execution.application.Execution.Caution;
 import com.xtensus.passosyf.gmp.execution.application.Execution.PlafondAvenants;
 import com.xtensus.passosyf.gmp.execution.domain.Avenant;
@@ -13,8 +15,8 @@ import com.xtensus.passosyf.gmp.execution.domain.Duree;
 import com.xtensus.passosyf.gmp.execution.domain.FicheSuivi;
 import com.xtensus.passosyf.gmp.execution.domain.OrdreService;
 import com.xtensus.passosyf.gmp.execution.infrastructure.AvenantJdbc;
-import com.xtensus.passosyf.gmp.execution.infrastructure.CautionsLecture;
 import com.xtensus.passosyf.gmp.execution.infrastructure.SuiviTechniqueJdbc;
+import com.xtensus.passosyf.gmp.shared.montant.Montants;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.HashMap;
@@ -29,11 +31,10 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
-public class ExecutionService {
+public class ExecutionService implements LotsExecutes {
 
     private static final String TAUX_CAUTION = "marche_caution_pourcentage";
     private static final String TAUX_AVENANT = "marche_avenant_pourcentage";
-    private static final BigDecimal CENT = BigDecimal.valueOf(100);
     /** Les cautions héritées sont en FLOAT, à 7 chiffres environ : un écart de cet ordre n'est pas un manque. */
     private static final BigDecimal PRECISION_FLOAT = new BigDecimal("0.9999995");
 
@@ -41,7 +42,7 @@ public class ExecutionService {
     private final SuiviExecution suivi;
     private final SuiviTechniqueJdbc technique;
     private final AvenantJdbc avenants;
-    private final CautionsLecture cautions;
+    private final CautionsDefinitives cautions;
 
     /** @param avancement moyenne des phases, pondérée par leur montant */
     public record Ligne(Marche marche, int nombrePhases, int phasesValidees, int nombreAvenants, BigDecimal avancement) {
@@ -68,13 +69,20 @@ public class ExecutionService {
         return new Execution(marche, caution(marche), plafond(marche), lots);
     }
 
+    @Override
+    public List<LotExecute> lots(int marcheId) {
+        List<PhaseMarche> phases = phases(marcheId);
+        return suivi.lots(marcheId).stream().map(l -> new LotExecute(l.id(), l.code(), l.libelle(), l.avenant(), l.etatOrdre(), l.etat(),
+                phases.stream().filter(p -> p.lotId() == l.id()).toList())).toList();
+    }
+
     Caution caution(Marche marche) {
         BigDecimal taux = suivi.parametre(marche.appelOffresId(), TAUX_CAUTION).orElse(null);
-        BigDecimal constituee = cautions.totalDefinitives(marche.id());
+        BigDecimal constituee = cautions.total(marche.id());
         if (taux == null || marche.montantTtc() == null) {
             return new Caution(taux, null, constituee, false);
         }
-        BigDecimal requise = part(marche.montantTtc(), taux);
+        BigDecimal requise = Montants.part(marche.montantTtc(), taux);
         return new Caution(taux, requise, constituee, constituee.compareTo(requise.multiply(PRECISION_FLOAT)) >= 0);
     }
 
@@ -84,7 +92,7 @@ public class ExecutionService {
         if (taux == null || marche.montantHt() == null) {
             return new PlafondAvenants(taux, null, engage, null);
         }
-        BigDecimal plafond = part(marche.montantHt(), taux);
+        BigDecimal plafond = Montants.part(marche.montantHt(), taux);
         return new PlafondAvenants(taux, plafond, engage, plafond.subtract(engage).max(BigDecimal.ZERO));
     }
 
@@ -100,10 +108,6 @@ public class ExecutionService {
         marches.montantsPhases(marcheId).forEach(m -> exacts.put(m.phaseId(), m));
         avenants.lister(marcheId).forEach(a -> exacts.put(a.phaseId(), new MontantPhase(a.phaseId(), a.montantHt(), a.montantTtc())));
         return suivi.phases(marcheId).stream().map(p -> exacts.containsKey(p.id()) ? avecMontant(p, exacts.get(p.id())) : p).toList();
-    }
-
-    static BigDecimal part(BigDecimal montant, BigDecimal taux) {
-        return montant.multiply(taux).divide(CENT, 3, RoundingMode.HALF_UP);
     }
 
     private static PhaseMarche avecMontant(PhaseMarche p, MontantPhase m) {

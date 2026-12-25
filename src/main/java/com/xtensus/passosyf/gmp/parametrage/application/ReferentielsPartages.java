@@ -5,6 +5,7 @@ import com.xtensus.passosyf.gmp.parametrage.Referentiels;
 import com.xtensus.passosyf.gmp.parametrage.domain.CatalogueReferentiels;
 import com.xtensus.passosyf.gmp.parametrage.infrastructure.ReferentielJdbc;
 import java.math.BigDecimal;
+import java.util.List;
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -34,5 +35,10 @@ class ReferentielsPartages implements Referentiels {
     public int etat(CategorieEtat categorie, int ordre) {
         return referentiels.etat(categorie.id(), ordre).orElseThrow(() -> new IllegalStateException(
                 "État absent de la base : catégorie " + categorie + ", ordre " + ordre));
+    }
+
+    @Override
+    public List<Etat> etats(CategorieEtat categorie) {
+        return referentiels.etats(categorie.id());
     }
 }

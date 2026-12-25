@@ -26,6 +26,8 @@ Liste unique, à traiter une fois tous les lots réalisés (consigne du 25/12/20
 | Q15 | Offre TTC la plus basse ; à égalité, choix motivé de la commission | 5 |
 | Q16 | Code de contrat unique, garanti par le serveur ; les doublons hérités ne sont pas modifiés | 6 |
 | Q19, Q20 | Avenants numérotés, plafond cumulé sur le montant HT initial du contrat | 7 |
+| Q17 | Avances cumulées par lot, plafonnées au taux de l'appel d'offres | 8 |
+| Q18 | Avance : même part du HT et du TTC du lot, sans double TVA | 8 |
 | Q32 | Anciens documents Alfresco listés sans téléchargement | 3 |
 | Q31 | Ni sauvegarde ni restauration depuis l'application, comptes dans Keycloak | 0, 1 |
 
@@ -66,6 +68,11 @@ Liste unique, à traiter une fois tous les lots réalisés (consigne du 25/12/20
 | N31 | L'ordre de service exigeait une caution exactement égale au taux. Accepter une caution supérieure ? | Oui : au moins le montant exigé, à la précision des anciennes colonnes près. | 7 |
 | N32 | Un ordre de service peut-il prendre effet dans le futur ? | Oui ; la date d'édition, elle, ne peut pas être future. | 7 |
 | N33 | Jusqu'à quand peut-on ajouter un avenant ? L'ancien code ne posait pas de limite. | Jusqu'à la réception provisoire du contrat. | 7 |
+| N34 | L'avance doit-elle être récupérée sur les factures ? L'ancien code ne le faisait pas. | Non ; à préciser, avec la règle de récupération. | 8 |
+| N35 | Les acomptes doivent-ils être déduits de la facture ? L'ancien code facturait la phase entière sans déduction. | Oui : la facture montre le total, les acomptes déduits et le reste à payer. | 8 |
+| N36 | La caution d'avenant se calcule-t-elle sur le contrat ou sur l'avenant ? | Sur le montant du contrat, comme avant. | 8 |
+| N37 | Quels sont les vrais états des factures et des avances ? | « Projet », « Approuvée », « Payée » et « Demandée », « Accordée », à vérifier sur le dump. | 8 |
+| N38 | Une caution d'avance exige-t-elle une avance déjà saisie ? | Non, comme avant. | 8 |
 
 ## À vérifier sur le dump
 

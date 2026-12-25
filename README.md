@@ -21,10 +21,11 @@ Le front Angular se trouve dans le dépôt `passosyf-gmp-front`.
 - Lot 5 (dépouillement) : [`docs/lot-5-depouillement.md`](docs/lot-5-depouillement.md)
 - Lot 6 (contrats) : [`docs/lot-6-contrats.md`](docs/lot-6-contrats.md)
 - Lot 7 (exécution) : [`docs/lot-7-execution.md`](docs/lot-7-execution.md)
+- Lot 8 (facturation) : [`docs/lot-8-facturation.md`](docs/lot-8-facturation.md)
 - Questions et remarques à traiter : [`docs/questions-et-remarques.md`](docs/questions-et-remarques.md)
 - Recette : [`docs/deploiement-recette.md`](docs/deploiement-recette.md)
 
-**État : lot 6 développé sur une base provisoire.** Le dump de GMP est attendu : voir [`db/provisoire`](db/provisoire/README.md). Rien n'est fusionné dans `main` avant.
+**État : lot 8 développé sur une base provisoire.** Le dump de GMP est attendu : voir [`db/provisoire`](db/provisoire/README.md). Rien n'est fusionné dans `main` avant.
 
 ## Modules
 
@@ -40,6 +41,7 @@ Le front Angular se trouve dans le dépôt `passosyf-gmp-front`.
 | `depouillement` | Examen des soumissions, attribution des lots | `appelsoffres`, `fournisseurs`, `commissions` et leurs bases |
 | `contrats` | Contrats, résiliation, annonce de l'attribution | `depouillement`, `appelsoffres`, `fournisseurs`, `documents` et leurs bases |
 | `execution` | Ordres de service, fiches de suivi, phases, avenants | `contrats`, `appelsoffres`, `documents` et leurs bases |
+| `facturation` | Cautions, avances, acomptes, factures | `execution`, `contrats`, `appelsoffres`, `documents` et leurs bases |
 | `notifications` | E-mails aux fournisseurs | `appelsoffres`, `echanges`, `contrats`, `fournisseurs` et leurs bases |
 
 ## Démarrer en local

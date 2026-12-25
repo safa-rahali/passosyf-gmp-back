@@ -53,6 +53,9 @@ public interface SuiviExecution {
 
     void valider(int phaseId, LocalDate date, int ecartJours);
 
+    /** @param pourcentage total des acomptes facturés sur la phase */
+    void noterAcomptes(int phaseId, BigDecimal pourcentage);
+
     void changerEtatPhase(int phaseId, int etatOrdre);
 
     void changerEtatLot(int lotId, int etatOrdre);

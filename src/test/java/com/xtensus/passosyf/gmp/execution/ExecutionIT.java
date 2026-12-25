@@ -11,53 +11,18 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.jayway.jsonpath.JsonPath;
-import com.xtensus.passosyf.gmp.ApiIT;
+import com.xtensus.passosyf.gmp.ContratIT;
 import com.xtensus.passosyf.gmp.shared.security.Roles;
-import java.util.List;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpMethod;
 import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.test.web.servlet.ResultActions;
 
-/** Lot 7 : exécution du contrat d'Alpha (lot 911 : phases 911 et 912, lot 912 : phase 913), signé le 1er juin 2026. */
-class ExecutionIT extends ApiIT {
+/** Lot 7 : ordres de service, fiches de suivi, phases et avenants. */
+class ExecutionIT extends ContratIT {
 
     private static final String BASE = "/api/v1/execution/";
-
-    private int marche;
-
-    @BeforeEach
-    void contratSigne() throws Exception {
-        for (String role : List.of(Roles.GESTIONNAIRE_CONTRAT, Roles.SUIVI, Roles.LECTEUR)) {
-            jdbc.sql("INSERT IGNORE INTO gmp_utilisateur_autorite (identifiant, autorite_id) VALUES (?, 75)").param(role.toLowerCase()).update();
-        }
-        String corps = "{\"appelOffresId\":902,\"contrat\":{\"code\":\"X-1\",\"libelle\":\"Contrat\",\"objet\":\"Objet\","
-                + "\"dateSignature\":\"2026-06-01\",\"garanties\":{\"911\":365,\"912\":180}}}";
-        marche = JsonPath.read(appeler(Roles.GESTIONNAIRE_CONTRAT, POST, "/api/v1/contrats", corps).andExpect(status().isCreated())
-                .andReturn().getResponse().getContentAsString(), "$.contrat.id");
-    }
-
-    @AfterEach
-    void nettoyer() {
-        for (String table : List.of("gmp_document_lien", "gmp_avenant", "fichesuivitechnique", "ordreservice", "pv", "cautiondefinitive")) {
-            jdbc.sql("DELETE FROM " + table).update();
-        }
-        jdbc.sql("DELETE p FROM phase p JOIN lot l ON l.lotReference = p.lotReference WHERE l.lotType = 'Avenant'").update();
-        jdbc.sql("DELETE FROM lot WHERE lotType = 'Avenant'").update();
-        jdbc.sql("""
-                UPDATE phase SET etatId = 16, phaseDateDemarrage = NULL, phaseAvancementTravauxPourcentage = 0, phaseDateFinalisationReelle = NULL,
-                       phaseDateFinalisationSystem = NULL, phaseDateValidationReelle = NULL, phaseDateValidationSystem = NULL,
-                       phasePenaliteRetardNombreJours = NULL WHERE appelOffreReference = 902""").update();
-        jdbc.sql("UPDATE phase SET phaseDureeExecution = 120 WHERE phaseReference = 911").update();
-        jdbc.sql("UPDATE lot SET etatId = 10, marcheReference = NULL, contratDureeGarantie = NULL WHERE appelOffreReference = 902").update();
-        jdbc.sql("UPDATE appeloffres SET etatId = 8 WHERE appeloffresId = 902").update();
-        for (String table : List.of("gmp_marche_phase", "gmp_marche", "marche")) {
-            jdbc.sql("DELETE FROM " + table).update();
-        }
-    }
 
     @Test
     void lOrdreDeServiceAttendLaCautionDefinitive() throws Exception {
