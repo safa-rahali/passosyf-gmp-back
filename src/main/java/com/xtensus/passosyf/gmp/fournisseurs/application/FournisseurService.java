@@ -37,6 +37,11 @@ public class FournisseurService implements Fournisseurs {
     }
 
     @Override
+    public int nombre() {
+        return lister().size();
+    }
+
+    @Override
     public boolean existe(int id) {
         return fournisseurs.existe(id);
     }

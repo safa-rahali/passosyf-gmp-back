@@ -85,7 +85,7 @@ public class DepouillementService implements Attributions {
     }
 
     /** @param issue vide tant que le lot n'est pas décidé */
-    public record LotFiche(LotDepouille lot, List<Offre> offres, Issue issue, String attributaire, String motif) {
+    public record LotFiche(LotDepouille lot, List<Offre> offres, Issue issue, Integer soumissionRetenue, String attributaire, String motif) {
     }
 
     /** @param aSaisir la commission peut saisir cette offre à l'étape en cours */
@@ -164,6 +164,7 @@ public class DepouillementService implements Attributions {
                             o.pourcentage(), o.technique(), o.lignes(), o.montantHt(), o.montantTtc(),
                             ecriture && c.aSaisir(lot, classement, o))).toList(),
                     decision == null ? null : decision.soumissionId() == null ? Issue.INFRUCTUEUX : Issue.ATTRIBUE,
+                    decision == null ? null : decision.soumissionId(),
                     decision == null || decision.soumissionId() == null ? null : noms.get(decision.soumissionId()),
                     decision == null ? null : decision.motif());
         }).toList();

@@ -7,6 +7,7 @@ import com.xtensus.passosyf.gmp.contrats.AttributionAnnoncee;
 import com.xtensus.passosyf.gmp.echanges.ClarificationRepondue;
 import com.xtensus.passosyf.gmp.fournisseurs.CompteFournisseurChange;
 import com.xtensus.passosyf.gmp.fournisseurs.Fournisseurs;
+import com.xtensus.passosyf.gmp.lettres.RelanceEmise;
 import com.xtensus.passosyf.gmp.notifications.domain.Gabarit;
 import com.xtensus.passosyf.gmp.notifications.domain.TypeNotification;
 import com.xtensus.passosyf.gmp.notifications.infrastructure.NotificationJdbc;
@@ -74,6 +75,16 @@ public class Notificateur {
             Map<String, String> valeurs = new HashMap<>(Map.of("#p", ao.intitule(), "#n", e.code(), "#d", ao.code()));
             notifier(TypeNotification.ATTRIBUTION, e.marcheId(), fournisseurs.resumes(List.of(e.titulaireId())), valeurs);
             notifier(TypeNotification.NON_ATTRIBUTION, ao.id(), fournisseurs.resumes(e.nonRetenus()), valeurs);
+        }));
+    }
+
+    @EventListener
+    void surRelance(RelanceEmise e) {
+        proteger(() -> appelsOffres.trouver(e.appelOffresId()).ifPresent(ao -> {
+            Map<String, String> valeurs = valeurs(ao);
+            valeurs.put("#c", String.join(", ", e.pieces()));
+            valeurs.put("#h", String.valueOf(e.delaiHeures()));
+            notifier(TypeNotification.RELANCE, e.lettreId(), fournisseurs.resumes(List.of(e.fournisseurId())), valeurs);
         }));
     }
 

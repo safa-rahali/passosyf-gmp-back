@@ -9,6 +9,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import com.jayway.jsonpath.JsonPath;
 import com.xtensus.passosyf.gmp.ApiIT;
+import com.xtensus.passosyf.gmp.PdfDeTest;
 import com.xtensus.passosyf.gmp.shared.security.Roles;
 import java.util.List;
 import org.junit.jupiter.api.Test;
@@ -71,6 +72,37 @@ class DepouillementIT extends ApiIT {
         assertThat(jdbc.sql("SELECT resultatType FROM resultat WHERE resultatReferenceLot IN (?, ?)").params(lotA, lotB)
                 .query(String.class).list()).containsExactly("Accepter", "Accepter");
         admin(PUT, "/fournisseurs/1/pieces", TOUTES).andExpect(jsonPath("$.code").value("GMP-DEP-004"));
+
+        // L'ancien rapport répétait le premier lot : chacun a ici ses offres et son résultat.
+        String rapport = PdfDeTest.texte(admin(GET, "/pdf", null).andExpect(status().isOk()).andReturn().getResponse().getContentAsByteArray());
+        assertThat(rapport).contains("Résultat du dépouillement", "15 000 000,002", "15 000 000,001", "Délai plus court")
+                .containsPattern("Lot LOT-EX-1 .*Lot LOT-EX-2 .*Soumissions retenues");
+    }
+
+    @Test
+    void uneRelanceReclameLesPiecesManquantes() throws Exception {
+        preparer("ATF");
+        String relance = "{\"appelOffresId\":" + ao + ",\"fournisseurId\":1}";
+        admin(GET, "/pdf", null).andExpect(jsonPath("$.code").value("GMP-DEP-015"));
+        appeler(Roles.ADMIN, POST, "/api/v1/lettres/relance", relance).andExpect(jsonPath("$.code").value("GMP-DEP-014"));
+        // Dossier déposé sur le portail, pas encore examiné.
+        jdbc.sql("INSERT INTO soumission (appelOffreReference, soumissionnaireReference, etatId, soumissionRefLot) VALUES (?, 1, 48, 0)")
+                .param(ao).update();
+        appeler(Roles.ADMIN, POST, "/api/v1/lettres/relance", relance).andExpect(jsonPath("$.code").value("GMP-DEP-014"));
+        admin(PUT, "/fournisseurs/1/pieces", "{\"critereIds\":[]}").andExpect(status().isOk());
+        appeler(Roles.GESTIONNAIRE_AO, POST, "/api/v1/lettres/relance", relance).andExpect(status().isForbidden());
+        appeler(Roles.COMMISSION, POST, "/api/v1/lettres/relance", relance).andExpect(status().isNotFound());
+        String lettre = appeler(Roles.ADMIN, POST, "/api/v1/lettres/relance", relance).andExpect(status().isCreated())
+                .andExpect(jsonPath("$.delaiHeures").value(48)).andReturn().getResponse().getContentAsString();
+        int id = JsonPath.read(lettre, "$.id");
+        String piece = jdbc.sql("SELECT critereLibelle FROM critere WHERE critereId = 1").query(String.class).single();
+        assertThat(PdfDeTest.texte(appeler(Roles.ADMIN, GET, "/api/v1/lettres/" + id + "/pdf", null).andReturn().getResponse()
+                .getContentAsByteArray())).contains("REL-", "Fournisseur Alpha", "- " + piece, "48 heures").doesNotContain("{");
+        assertThat(jdbc.sql("SELECT message FROM gmp_notification_envoi WHERE cle = ?").param("RELANCE:" + id + ":1").query(String.class).single())
+                .contains(piece.replace("'", "&#39;"));
+        appeler(Roles.FINANCIER, GET, "/api/v1/lettres/" + id + "/pdf", null).andExpect(status().isNotFound());
+        admin(PUT, "/fournisseurs/1/pieces", TOUTES).andExpect(status().isOk());
+        appeler(Roles.ADMIN, POST, "/api/v1/lettres/relance", relance).andExpect(jsonPath("$.code").value("GMP-DEP-014"));
     }
 
     @Test

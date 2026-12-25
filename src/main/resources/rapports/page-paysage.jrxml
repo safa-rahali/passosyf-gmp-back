@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Page en paysage commune à tous les rapports GMP : en-tête, titre, tableaux, pied de page.
+  Format JRXML de JasperReports 7. Charte PASSOSYF : #1D3A5C, #346393, #F2F5F9 ; logo officiel tel quel.
+  Chaque tableau est un sous-rapport construit à partir de tableau.jrxml.
+-->
+<jasperReport name="page-paysage" pageWidth="842" pageHeight="595" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="22" bottomMargin="20" uuid="7c1e5a20-4d3b-4f68-9b11-000000000001">
+	<style name="Base" default="true" fontName="DejaVu Sans" fontSize="8.0" forecolor="#1F2933"/>
+	<style name="Discret" fontName="DejaVu Sans" fontSize="7.0" forecolor="#5B6670"/>
+	<parameter name="LOGO" class="java.awt.Image"/>
+	<parameter name="REPUBLIQUE" class="java.lang.String"/>
+	<parameter name="INSTITUTION" class="java.lang.String"/>
+	<parameter name="TITRE" class="java.lang.String"/>
+	<parameter name="SOUS_TITRE" class="java.lang.String"/>
+	<parameter name="PIED" class="java.lang.String"/>
+	<parameter name="EDITION" class="java.lang.String"/>
+	<field name="modele" class="net.sf.jasperreports.engine.JasperReport"/>
+	<field name="donnees" class="net.sf.jasperreports.engine.JRDataSource"/>
+	<field name="titre" class="java.lang.String"/>
+	<field name="note" class="java.lang.String"/>
+	<title height="96">
+		<element kind="textField" uuid="7c1e5a20-4d3b-4f68-9b11-000000000002" x="0" y="0" width="622" height="13" bold="true" forecolor="#1D3A5C" blankWhenNull="true">
+			<expression><![CDATA[$P{REPUBLIQUE}]]></expression>
+		</element>
+		<element kind="textField" uuid="7c1e5a20-4d3b-4f68-9b11-000000000003" x="0" y="14" width="622" height="28" textAdjust="ScaleFont" blankWhenNull="true">
+			<expression><![CDATA[$P{INSTITUTION}]]></expression>
+		</element>
+		<element kind="image" uuid="7c1e5a20-4d3b-4f68-9b11-000000000004" x="652" y="0" width="150" height="40" scaleImage="RetainShape" hImageAlign="Right">
+			<expression><![CDATA[$P{LOGO}]]></expression>
+		</element>
+		<element kind="line" uuid="7c1e5a20-4d3b-4f68-9b11-000000000005" x="0" y="46" width="802" height="1">
+			<pen lineWidth="0.75" lineColor="#346393"/>
+		</element>
+		<element kind="textField" uuid="7c1e5a20-4d3b-4f68-9b11-000000000006" x="0" y="54" width="802" height="20" fontSize="13.0" bold="true" forecolor="#1D3A5C" textAdjust="StretchHeight">
+			<expression><![CDATA[$P{TITRE}]]></expression>
+		</element>
+		<element kind="textField" uuid="7c1e5a20-4d3b-4f68-9b11-000000000007" positionType="Float" x="0" y="75" width="802" height="13" style="Discret" fontSize="8.0" textAdjust="StretchHeight" blankWhenNull="true">
+			<expression><![CDATA[$P{SOUS_TITRE}]]></expression>
+		</element>
+	</title>
+	<detail>
+		<band height="30">
+			<element kind="subreport" uuid="7c1e5a20-4d3b-4f68-9b11-000000000008" x="0" y="0" width="802" height="20">
+				<dataSourceExpression><![CDATA[$F{donnees}]]></dataSourceExpression>
+				<expression><![CDATA[$F{modele}]]></expression>
+				<parameter name="TITRE">
+					<expression><![CDATA[$F{titre}]]></expression>
+				</parameter>
+				<parameter name="NOTE">
+					<expression><![CDATA[$F{note}]]></expression>
+				</parameter>
+			</element>
+		</band>
+	</detail>
+	<pageFooter height="22">
+		<element kind="line" uuid="7c1e5a20-4d3b-4f68-9b11-000000000009" x="0" y="4" width="802" height="1">
+			<pen lineWidth="0.75" lineColor="#E3E7EC"/>
+		</element>
+		<element kind="textField" uuid="7c1e5a20-4d3b-4f68-9b11-000000000010" x="0" y="8" width="692" height="12" style="Discret" blankWhenNull="true">
+			<expression><![CDATA[$P{PIED} + "Édité le " + $P{EDITION}]]></expression>
+		</element>
+		<element kind="textField" uuid="7c1e5a20-4d3b-4f68-9b11-000000000011" x="692" y="8" width="85" height="12" style="Discret" hTextAlign="Right">
+			<expression><![CDATA["Page " + $V{PAGE_NUMBER} + " / "]]></expression>
+		</element>
+		<element kind="textField" uuid="7c1e5a20-4d3b-4f68-9b11-000000000012" x="777" y="8" width="25" height="12" style="Discret" evaluationTime="Report">
+			<box leftPadding="2"/>
+			<expression><![CDATA[$V{PAGE_NUMBER}]]></expression>
+		</element>
+	</pageFooter>
+</jasperReport>

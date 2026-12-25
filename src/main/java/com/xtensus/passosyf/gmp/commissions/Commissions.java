@@ -6,6 +6,8 @@ import java.util.Optional;
 /** Commissions vues des autres modules. */
 public interface Commissions {
 
+    int nombre();
+
     Optional<String> intitule(int commissionId);
 
     /** Commissions où siège l'utilisateur connecté. */

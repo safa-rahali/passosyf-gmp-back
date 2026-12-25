@@ -7,7 +7,9 @@ Liste unique, à traiter une fois tous les lots réalisés (consigne du 25/12/20
 | Élément | Conséquence tant qu'il manque |
 |---|---|
 | Dump de la base `wwwgmpsppminefid` | Tests sur une base provisoire tirée de l'ancien mapping. Pas de base de référence, de conversion utf8mb4, d'incrément ni de fusion dans `main`. |
-| Dépôt `passosyf-gmp-back` en privé | Les lots suivants du backend ne sont pas poussés tant qu'il est public. |
+| Dépôt `passosyf-gmp-back` en privé | Le backend des lots suivants n'est pas poussé tant qu'il est public. |
+| Cinq taux du décompte (retenues et pénalités) | Le décompte des contrats ne se calcule pas. |
+| Exemples PDF des anciens rapports et lettres | Mise en page de PPM et textes de lettres proposés. |
 
 ## Hypothèses appliquées
 
@@ -32,6 +34,9 @@ Liste unique, à traiter une fois tous les lots réalisés (consigne du 25/12/20
 | Q23 | Taux de retenue de garantie séparé, à fournir ; décompte non calculé tant qu'il manque | 9 |
 | Q24 | Réception définitive après la garantie, sauf dérogation motivée de l'administrateur | 9 |
 | Q25 | Aucun montant hérité recalculé ; requête de contrôle fournie | 9 |
+| Q26 | Écrans sans lien dans l'ancien menu : non repris | 10 |
+| Q27 | Quatre documents repris : fiche d'AO, résultat du dépouillement, lettres d'acceptation et de relance | 10 |
+| Q28 | Écran fictif « Suivi des étapes du contrat » : non repris | 10 |
 | Q32 | Anciens documents Alfresco listés sans téléchargement | 3 |
 | Q31 | Ni sauvegarde ni restauration depuis l'application, comptes dans Keycloak | 0, 1 |
 
@@ -61,7 +66,7 @@ Liste unique, à traiter une fois tous les lots réalisés (consigne du 25/12/20
 | N20 | Le modèle prévoit un ordre où technique et financier se suivent librement (A_TF), que l'ancien code ne traitait pas. Faut-il l'ajouter ? | Non : deux ordres seulement. | 5 |
 | N21 | Peut-on corriger une étape déjà validée ? | Non, comme avant. | 5 |
 | N22 | Quel état donner à un AO dont tous les lots sont infructueux ? | L'état ne change pas, comme avant ; l'écran affiche « Terminé » et « Infructueux ». | 5 |
-| N23 | Relancer par e-mail les fournisseurs dont une pièce manque ? L'ancien modèle `relance_document_manquant` existe. | Pas à ce stade : prévu avec les lettres du lot 10. | 5 |
+| N23 | Relancer par e-mail les fournisseurs dont une pièce manque ? L'ancien modèle `relance_document_manquant` existe. | Oui, avec la lettre de relance du lot 10. | 5 |
 | N24 | Qui saisit le dépouillement ? | Les membres de la commission de l'AO et l'administrateur. | 5 |
 | N25 | Quand un AO a des lots infructueux, passe-t-il à « contrat conclu » ? L'ancien code attendait un contrat sur tous les lots, donc jamais. | Oui, dès que tous les lots attribués ont un contrat. | 6 |
 | N26 | Jusqu'à quel moment peut-on résilier ? L'ancien écran ne le proposait que sur un contrat « Signé », le code l'acceptait toujours. | Seulement à l'état « Signé ». À étendre aux marchés en cours ? | 6 |
@@ -82,6 +87,10 @@ Liste unique, à traiter une fois tous les lots réalisés (consigne du 25/12/20
 | N41 | Les factures déjà établies doivent-elles être déduites du décompte ? L'ancien écran ne le faisait pas. | Le solde garde l'ancien calcul ; une ligne « Reste après factures » s'ajoute. | 9 |
 | N42 | Les taux du décompte sont-ils communs à tous les contrats ? | Oui, comme avant : un changement de taux modifie tous les décomptes affichés. | 9 |
 | N43 | Le décompte doit-il être figé et enregistré ? La table `decomptedefinitif` existe mais l'ancien code ne la remplit pas. | Non : il est recalculé à chaque lecture. | 9 |
+| N44 | Quel est le texte des lettres d'acceptation et de relance ? Les anciens modèles n'ont que l'en-tête. | Textes proposés, modifiables par l'administrateur. À relire. | 10 |
+| N45 | Les lettres déjà enregistrées dans `lettre` doivent-elles être reprises ? Elles n'ont ni destinataire ni appel d'offres. | Non : la table reste intacte, les nouvelles lettres sont dans `gmp_lettre`. | 10 |
+| N46 | Que se passe-t-il quand le délai d'une relance est dépassé ? | Rien d'automatique : la commission décide. | 10 |
+| N47 | La lettre d'acceptation doit-elle attendre la signature du contrat ? | Oui : elle part du contrat, dont elle donne le montant. | 10 |
 
 ## À vérifier sur le dump
 

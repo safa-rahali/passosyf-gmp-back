@@ -82,6 +82,17 @@ public class AppelOffresService implements AppelsOffres {
         return appelsOffres.fournisseurs(appelOffresId);
     }
 
+    @Override
+    public List<Avancement> avancements() {
+        return lister().stream().map(ao -> new Avancement(ao.id(), ao.code(), ao.intitule(), ao.etatId(), ao.etat(), ao.etatId() == ETAT_ANNULE,
+                ao.cahierId() != null, ao.commissionId() != null, ao.dateLimiteRemise(), ao.dateOuverturePlis())).toList();
+    }
+
+    @Override
+    public int nombreCahiers() {
+        return cahiers.lister().size();
+    }
+
     public List<AppelOffres> lister() {
         Set<Integer> visibles = new HashSet<>(accessibles());
         return appelsOffres.lister().stream().filter(ao -> visibles.contains(ao.id())).toList();

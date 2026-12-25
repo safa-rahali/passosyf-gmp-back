@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Tableau d'un rapport GMP : titre, lignes, note. Les colonnes varient d'un rapport à l'autre :
+  EditionPdf ajoute les en-têtes et les cellules avec les styles « Entete » et « Cellule » ci-dessous.
+-->
+<jasperReport name="tableau" pageWidth="555" pageHeight="842" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" whenNoDataType="AllSectionsNoDetail" uuid="7c1e5a20-4d3b-4f68-9b12-000000000001">
+	<style name="Base" default="true" fontName="DejaVu Sans" fontSize="7.5" forecolor="#1F2933"/>
+	<style name="Entete" fontName="DejaVu Sans" fontSize="7.0" bold="true" forecolor="#FFFFFF" backcolor="#1D3A5C" mode="Opaque" vTextAlign="Middle">
+		<box topPadding="3" leftPadding="4" bottomPadding="3" rightPadding="4">
+			<pen lineWidth="0.5" lineColor="#5B7A9C"/>
+		</box>
+	</style>
+	<style name="Cellule" fontName="DejaVu Sans" fontSize="7.5" vTextAlign="Middle">
+		<box topPadding="3" leftPadding="4" bottomPadding="3" rightPadding="4">
+			<pen lineWidth="0.5" lineColor="#CFD6DE"/>
+		</box>
+		<conditionalStyle bold="true" forecolor="#1D3A5C" backcolor="#E3EEF8" mode="Opaque">
+			<conditionExpression><![CDATA[$F{forte}]]></conditionExpression>
+		</conditionalStyle>
+	</style>
+	<parameter name="TITRE" class="java.lang.String"/>
+	<parameter name="NOTE" class="java.lang.String"/>
+	<field name="cellules" class="java.util.List"/>
+	<field name="forte" class="java.lang.Boolean"/>
+	<title height="22">
+		<printWhenExpression><![CDATA[$P{TITRE} != null]]></printWhenExpression>
+		<element kind="textField" uuid="7c1e5a20-4d3b-4f68-9b12-000000000002" x="0" y="4" width="555" height="16" fontSize="9.5" bold="true" forecolor="#1D3A5C">
+			<expression><![CDATA[$P{TITRE}]]></expression>
+		</element>
+	</title>
+	<summary height="16">
+		<printWhenExpression><![CDATA[$P{NOTE} != null]]></printWhenExpression>
+		<element kind="textField" uuid="7c1e5a20-4d3b-4f68-9b12-000000000003" x="0" y="4" width="555" height="12" fontSize="7.0" forecolor="#5B6670" textAdjust="StretchHeight">
+			<expression><![CDATA[$P{NOTE}]]></expression>
+		</element>
+	</summary>
+</jasperReport>

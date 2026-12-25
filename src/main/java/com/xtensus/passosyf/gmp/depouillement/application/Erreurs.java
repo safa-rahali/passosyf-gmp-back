@@ -18,7 +18,9 @@ enum Erreurs {
     PHASES("010", HttpStatus.BAD_REQUEST, "L'offre donne un montant positif et un taux de TVA connu pour chaque phase du lot."),
     LOT_CLOS("011", HttpStatus.CONFLICT, "Cette évaluation est déjà validée pour ce lot."),
     RESTE("012", HttpStatus.CONFLICT, "Une offre reste à noter avant de valider ce lot."),
-    EGALITE("013", HttpStatus.CONFLICT, "Plusieurs offres sont au montant le plus bas : choisissez l'une d'elles et indiquez le motif.");
+    EGALITE("013", HttpStatus.CONFLICT, "Plusieurs offres sont au montant le plus bas : choisissez l'une d'elles et indiquez le motif."),
+    SANS_RELANCE("014", HttpStatus.CONFLICT, "La relance suit l'examen d'un dossier où il manque au moins une pièce."),
+    NON_TERMINE("015", HttpStatus.CONFLICT, "Le rapport est disponible quand le dépouillement est terminé.");
 
     private final String numero;
     private final HttpStatus statut;

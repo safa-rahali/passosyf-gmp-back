@@ -56,7 +56,7 @@ class MarchesService implements Marches {
 
     private static Marche marche(Ligne ligne) {
         Contrat c = ligne.contrat();
-        return new Marche(c.id(), c.code(), c.libelle(), c.objet(), c.appelOffresId(), c.appelOffresCode(), ligne.titulaire(), c.etatOrdre(),
+        return new Marche(c.id(), c.code(), c.libelle(), c.objet(), c.appelOffresId(), c.appelOffresCode(), c.fournisseurId(), ligne.titulaire(), c.etatOrdre(),
                 c.etat(), c.etatId() == ContratService.ETAT_RESILIE, c.dateSignature(), c.montantHt(), c.montantTtc());
     }
 }

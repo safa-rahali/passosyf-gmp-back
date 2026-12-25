@@ -22,7 +22,10 @@ public enum TypeNotification {
     COMPTE_ACTIVE("activation_Compte", "Activation d'un compte", "Au fournisseur, à l'activation de son compte.",
             "#p", "organisme", "#I", "organisme", "#d", "date et heure"),
     COMPTE_DESACTIVE("desactivation_Compte", "Désactivation d'un compte", "Au fournisseur, à la désactivation de son compte.",
-            "#p", "organisme", "#I", "organisme", "#d", "date et heure");
+            "#p", "organisme", "#I", "organisme", "#d", "date et heure"),
+    RELANCE("relance_document_manquant", "Relance pour pièces manquantes", "Au fournisseur, avec chaque lettre de relance.",
+            "#p", "organisme", "#I", "organisme", "#d", "code de l'appel d'offres", "#n", "objet de l'appel d'offres",
+            "#c", "pièces manquantes", "#h", "délai en heures");
 
     /** Repère remplacé dans l'objet et le message. */
     public record Repere(String code, String libelle) {

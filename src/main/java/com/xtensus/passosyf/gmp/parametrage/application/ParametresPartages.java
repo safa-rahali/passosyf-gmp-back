@@ -39,6 +39,11 @@ class ParametresPartages implements Parametres {
     }
 
     @Override
+    public Optional<BigDecimal> valeur(String libelle) {
+        return parametres.trouver(JeuParametres.GENERAUX, libelle).map(ParametreGeneral::valeur);
+    }
+
+    @Override
     public List<Modele> modeleAppelOffres() {
         return parametres.lister(JeuParametres.MODELE_AO).stream()
                 .map(p -> new Modele(p.libelle(), p.valeur(), p.symbole(), p.contenu(), p.ordre())).toList();

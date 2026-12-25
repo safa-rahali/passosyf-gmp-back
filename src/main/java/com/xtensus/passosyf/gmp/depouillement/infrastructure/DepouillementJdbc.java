@@ -66,6 +66,12 @@ public class DepouillementJdbc {
                 .param("id", appelOffresId).query(Soumission.class).list();
     }
 
+    public int fournisseursAvecSoumission(List<Integer> appelsOffres) {
+        return appelsOffres.isEmpty() ? 0 : jdbc.sql("""
+                        SELECT COUNT(DISTINCT soumissionnaireReference) FROM soumission WHERE appelOffreReference IN (:ids)""")
+                .param("ids", appelsOffres).query(Integer.class).single();
+    }
+
     public int creerSoumission(int appelOffresId, int fournisseurId, String designation) {
         GeneratedKeyHolder cle = new GeneratedKeyHolder();
         jdbc.sql("""

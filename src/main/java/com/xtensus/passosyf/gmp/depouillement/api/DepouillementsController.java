@@ -4,7 +4,9 @@ import com.xtensus.passosyf.gmp.appelsoffres.SuiviDepouillement.Avancement;
 import com.xtensus.passosyf.gmp.depouillement.application.DepouillementService;
 import com.xtensus.passosyf.gmp.depouillement.application.DepouillementService.Fiche;
 import com.xtensus.passosyf.gmp.depouillement.application.DepouillementService.Prix;
+import com.xtensus.passosyf.gmp.depouillement.application.RapportDepouillement;
 import com.xtensus.passosyf.gmp.depouillement.domain.Ordre;
+import com.xtensus.passosyf.gmp.shared.edition.Pdf;
 import com.xtensus.passosyf.gmp.shared.security.Roles;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Digits;
@@ -14,6 +16,7 @@ import java.math.BigDecimal;
 import java.util.List;
 import java.util.Map;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -31,6 +34,8 @@ import org.springframework.web.bind.annotation.RestController;
 class DepouillementsController {
 
     private final DepouillementService service;
+    private final RapportDepouillement rapport;
+    private final Pdf pdf;
 
     record Ouverture(@NotNull Ordre ordre) {
     }
@@ -58,6 +63,11 @@ class DepouillementsController {
     @GetMapping("/{id}")
     Fiche obtenir(@PathVariable int id) {
         return service.obtenir(id);
+    }
+
+    @GetMapping("/{id}/pdf")
+    ResponseEntity<byte[]> pdf(@PathVariable int id) {
+        return pdf.repondre(rapport.produire(id));
     }
 
     @PostMapping("/{id}/ouverture")

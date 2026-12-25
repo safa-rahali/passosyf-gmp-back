@@ -28,6 +28,7 @@ services:
       - ./db/scripts/005_execution.sql:/docker-entrypoint-initdb.d/10_005_execution.sql:ro
       - ./db/scripts/006_facturation.sql:/docker-entrypoint-initdb.d/10_006_facturation.sql:ro
       - ./db/scripts/007_cloture.sql:/docker-entrypoint-initdb.d/10_007_cloture.sql:ro
+      - ./db/scripts/008_lettres.sql:/docker-entrypoint-initdb.d/10_008_lettres.sql:ro
       - ./db/provisoire/90_donnees_nouvelles_tables.sql:/docker-entrypoint-initdb.d/90_donnees_nouvelles_tables.sql:ro
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p${MYSQL_ROOT_PASSWORD:-root-dev}"]

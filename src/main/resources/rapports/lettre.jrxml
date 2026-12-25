@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Lettre à un fournisseur : même en-tête que les rapports. Le texte vient des modèles de lettre.
+  Charte PASSOSYF : #1D3A5C, #346393 ; logo officiel tel quel.
+-->
+<jasperReport name="lettre" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="22" bottomMargin="20" uuid="7c1e5a20-4d3b-4f68-9b11-000000000001">
+	<style name="Base" default="true" fontName="DejaVu Sans" fontSize="8.0" forecolor="#1F2933"/>
+	<style name="Discret" fontName="DejaVu Sans" fontSize="7.0" forecolor="#5B6670"/>
+	<parameter name="LOGO" class="java.awt.Image"/>
+	<parameter name="REPUBLIQUE" class="java.lang.String"/>
+	<parameter name="INSTITUTION" class="java.lang.String"/>
+	<parameter name="REFERENCE" class="java.lang.String"/>
+	<parameter name="DATE" class="java.lang.String"/>
+	<parameter name="DESTINATAIRE" class="java.lang.String"/>
+	<parameter name="OBJET" class="java.lang.String"/>
+	<parameter name="CORPS" class="java.lang.String"/>
+	<parameter name="PIED" class="java.lang.String"/>
+	<title height="60">
+		<element kind="textField" uuid="7c1e5a20-4d3b-4f68-9b11-000000000002" x="0" y="0" width="375" height="13" bold="true" forecolor="#1D3A5C" blankWhenNull="true">
+			<expression><![CDATA[$P{REPUBLIQUE}]]></expression>
+		</element>
+		<element kind="textField" uuid="7c1e5a20-4d3b-4f68-9b11-000000000003" x="0" y="14" width="375" height="28" textAdjust="ScaleFont" blankWhenNull="true">
+			<expression><![CDATA[$P{INSTITUTION}]]></expression>
+		</element>
+		<element kind="image" uuid="7c1e5a20-4d3b-4f68-9b11-000000000004" x="405" y="0" width="150" height="40" scaleImage="RetainShape" hImageAlign="Right">
+			<expression><![CDATA[$P{LOGO}]]></expression>
+		</element>
+		<element kind="line" uuid="7c1e5a20-4d3b-4f68-9b11-000000000005" x="0" y="46" width="555" height="1">
+			<pen lineWidth="0.75" lineColor="#346393"/>
+		</element>
+	</title>
+	<detail>
+		<band height="250" splitType="Stretch">
+			<element kind="textField" uuid="7c1e5a20-4d3b-4f68-9b11-000000000020" x="40" y="10" width="235" height="16" fontSize="10.0" >
+				<expression><![CDATA["Réf. : " + $P{REFERENCE}]]></expression>
+			</element>
+			<element kind="textField" uuid="7c1e5a20-4d3b-4f68-9b11-000000000021" x="275" y="10" width="240" height="16" fontSize="10.0" hTextAlign="Right">
+				<expression><![CDATA["Le " + $P{DATE}]]></expression>
+			</element>
+			<element kind="textField" uuid="7c1e5a20-4d3b-4f68-9b11-000000000022" x="275" y="56" width="240" height="30" fontSize="10.0" textAdjust="StretchHeight">
+				<expression><![CDATA["À l'attention de :\n" + $P{DESTINATAIRE}]]></expression>
+			</element>
+			<element kind="textField" uuid="7c1e5a20-4d3b-4f68-9b11-000000000023" x="40" y="126" width="475" height="16" fontSize="10.0" positionType="Float" bold="true" forecolor="#1D3A5C" textAdjust="StretchHeight">
+				<expression><![CDATA["Objet : " + $P{OBJET}]]></expression>
+			</element>
+			<element kind="textField" uuid="7c1e5a20-4d3b-4f68-9b11-000000000024" x="40" y="164" width="475" height="20" fontSize="10.0" positionType="Float" textAdjust="StretchHeight">
+				<expression><![CDATA[$P{CORPS}]]></expression>
+			</element>
+		</band>
+	</detail>
+	<pageFooter height="22">
+		<element kind="line" uuid="7c1e5a20-4d3b-4f68-9b11-000000000009" x="0" y="4" width="555" height="1">
+			<pen lineWidth="0.75" lineColor="#E3E7EC"/>
+		</element>
+		<element kind="textField" uuid="7c1e5a20-4d3b-4f68-9b11-000000000010" x="0" y="8" width="445" height="12" style="Discret" blankWhenNull="true">
+			<expression><![CDATA[$P{PIED} + $P{REFERENCE}]]></expression>
+		</element>
+		<element kind="textField" uuid="7c1e5a20-4d3b-4f68-9b11-000000000011" x="445" y="8" width="85" height="12" style="Discret" hTextAlign="Right">
+			<expression><![CDATA["Page " + $V{PAGE_NUMBER} + " / "]]></expression>
+		</element>
+		<element kind="textField" uuid="7c1e5a20-4d3b-4f68-9b11-000000000012" x="530" y="8" width="25" height="12" style="Discret" evaluationTime="Report">
+			<box leftPadding="2"/>
+			<expression><![CDATA[$V{PAGE_NUMBER}]]></expression>
+		</element>
+	</pageFooter>
+</jasperReport>

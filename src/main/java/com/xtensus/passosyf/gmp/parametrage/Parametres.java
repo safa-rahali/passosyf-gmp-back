@@ -19,6 +19,9 @@ public interface Parametres {
     /** Contenu d'un paramètre général (en-têtes, lien du portail). */
     Optional<String> texte(String libelle);
 
+    /** Valeur numérique d'un paramètre général. */
+    Optional<BigDecimal> valeur(String libelle);
+
     /** Valeurs copiées dans chaque nouvel appel d'offres. */
     List<Modele> modeleAppelOffres();
 

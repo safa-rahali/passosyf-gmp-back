@@ -19,7 +19,7 @@ public interface Marches {
      * @param etatOrdre rang de l'état : 1 signé, 2 en cours, 3 finalisé, 4 validé, puis réceptions et clôture
      * @param montantHt montant initial, sans les avenants
      */
-    record Marche(int id, String code, String libelle, String objet, int appelOffresId, String appelOffresCode, String titulaire,
+    record Marche(int id, String code, String libelle, String objet, int appelOffresId, String appelOffresCode, Integer titulaireId, String titulaire,
                   int etatOrdre, String etat, boolean resilie, LocalDate dateSignature, BigDecimal montantHt, BigDecimal montantTtc) {
     }
 

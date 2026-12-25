@@ -23,10 +23,11 @@ Le front Angular se trouve dans le dépôt `passosyf-gmp-front`.
 - Lot 7 (exécution) : [`docs/lot-7-execution.md`](docs/lot-7-execution.md)
 - Lot 8 (facturation) : [`docs/lot-8-facturation.md`](docs/lot-8-facturation.md)
 - Lot 9 (réceptions et clôture) : [`docs/lot-9-cloture.md`](docs/lot-9-cloture.md)
+- Lot 10 (tableau de bord, rapports et lettres) : [`docs/lot-10-pilotage.md`](docs/lot-10-pilotage.md)
 - Questions et remarques à traiter : [`docs/questions-et-remarques.md`](docs/questions-et-remarques.md)
 - Recette : [`docs/deploiement-recette.md`](docs/deploiement-recette.md)
 
-**État : lot 9 développé sur une base provisoire.** Le dump de GMP est attendu : voir [`db/provisoire`](db/provisoire/README.md). Rien n'est fusionné dans `main` avant.
+**État : lots 0 à 10 développés sur une base provisoire.** Le dump de GMP est attendu : voir [`db/provisoire`](db/provisoire/README.md). Rien n'est fusionné dans `main` avant.
 
 ## Modules
 
@@ -44,7 +45,9 @@ Le front Angular se trouve dans le dépôt `passosyf-gmp-front`.
 | `execution` | Ordres de service, fiches de suivi, phases, avenants | `contrats`, `appelsoffres`, `documents` et leurs bases |
 | `facturation` | Cautions, avances, acomptes, factures | `execution`, `contrats`, `appelsoffres`, `documents` et leurs bases |
 | `cloture` | Réceptions, garantie, interventions, décompte, clôture | `facturation`, `execution`, `contrats`, `appelsoffres`, `documents` et leurs bases |
-| `notifications` | E-mails aux fournisseurs | `appelsoffres`, `echanges`, `contrats`, `fournisseurs` et leurs bases |
+| `lettres` | Lettres d'acceptation et de relance, modèles | `contrats`, `depouillement`, `appelsoffres`, `fournisseurs`, `parametrage` |
+| `pilotage` | Tableau de bord, sans table propre | `contrats`, `depouillement`, `appelsoffres`, `commissions`, `fournisseurs` |
+| `notifications` | E-mails aux fournisseurs | `appelsoffres`, `echanges`, `contrats`, `lettres`, `fournisseurs` et leurs bases |
 
 ## Démarrer en local
 

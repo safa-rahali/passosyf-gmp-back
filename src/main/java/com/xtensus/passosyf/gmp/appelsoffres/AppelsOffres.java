@@ -11,6 +11,11 @@ public interface AppelsOffres {
     record Resume(int id, String code, String intitule, String objet, LocalDate dateLimiteRemise, Integer typeMarcheId) {
     }
 
+    /** @param annule plus aucune échéance à suivre */
+    record Avancement(int id, String code, String intitule, int etatId, String etat, boolean annule, boolean cahierAffecte,
+                      boolean commissionAffectee, LocalDate dateLimiteRemise, LocalDate dateOuverturePlis) {
+    }
+
     /** Appels d'offres du périmètre de l'utilisateur connecté. */
     List<Integer> accessibles();
 
@@ -20,4 +25,9 @@ public interface AppelsOffres {
     Optional<Resume> trouver(int appelOffresId);
 
     List<Integer> fournisseursInvites(int appelOffresId);
+
+    /** État de chaque appel d'offres du périmètre de l'utilisateur connecté. */
+    List<Avancement> avancements();
+
+    int nombreCahiers();
 }

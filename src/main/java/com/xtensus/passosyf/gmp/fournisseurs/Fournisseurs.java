@@ -11,6 +11,8 @@ public interface Fournisseurs {
     record Resume(int id, String raisonSociale, String email, boolean compteActif, boolean exclu) {
     }
 
+    int nombre();
+
     boolean existe(int id);
 
     List<Resume> resumes(Collection<Integer> ids);

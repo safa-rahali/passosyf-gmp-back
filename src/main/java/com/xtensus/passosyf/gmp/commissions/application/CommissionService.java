@@ -39,6 +39,11 @@ public class CommissionService implements Commissions {
     }
 
     @Override
+    public int nombre() {
+        return commissions.lister().size();
+    }
+
+    @Override
     public boolean complete(int commissionId) {
         return commissions.trouver(commissionId).map(Commission::complete).orElse(false);
     }
