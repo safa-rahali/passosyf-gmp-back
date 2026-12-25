@@ -1,0 +1,287 @@
+{
+  "realm": "gmp",
+  "displayName": "PASSOSYF",
+  "displayNameHtml": "PASSOSYF",
+  "loginTheme": "passosyf",
+  "enabled": true,
+  "sslRequired": "external",
+  "registrationAllowed": false,
+  "registrationEmailAsUsername": false,
+  "verifyEmail": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": true,
+  "editUsernameAllowed": false,
+  "bruteForceProtected": true,
+  "passwordPolicy": "length(8) and upperCase(1) and lowerCase(1) and digits(1) and notUsername(undefined)",
+  "accessTokenLifespan": 300,
+  "ssoSessionIdleTimeout": 1800,
+  "ssoSessionMaxLifespan": 36000,
+  "internationalizationEnabled": true,
+  "supportedLocales": [
+    "fr",
+    "en"
+  ],
+  "defaultLocale": "fr",
+  "localizationTexts": {
+    "fr": {
+      "passosyfHelp": "Votre compte est créé par l’administrateur de GMP. En cas de difficulté, contactez le support Xtensus."
+    },
+    "en": {
+      "passosyfHelp": "Your account is created by the GMP administrator. If you need help, contact Xtensus support."
+    }
+  },
+  "smtpServer": {
+    "host": "mailpit",
+    "port": "1025",
+    "from": "no-reply@gmp.local",
+    "fromDisplayName": "PASSOSYF GMP",
+    "auth": "false",
+    "ssl": "false",
+    "starttls": "false"
+  },
+  "roles": {
+    "realm": [
+      {
+        "name": "offline_access",
+        "description": "${role_offline-access}"
+      },
+      {
+        "name": "uma_authorization",
+        "description": "${role_uma_authorization}"
+      },
+      {
+        "name": "GMP_ADMIN",
+        "description": "Administrateur de GMP (paramétrage et référentiels)"
+      },
+      {
+        "name": "GMP_GESTIONNAIRE_AO",
+        "description": "Gestionnaire des appels d'offres"
+      },
+      {
+        "name": "GMP_COMMISSION",
+        "description": "Membre de commission de dépouillement"
+      },
+      {
+        "name": "GMP_GESTIONNAIRE_CONTRAT",
+        "description": "Gestionnaire des contrats"
+      },
+      {
+        "name": "GMP_SUIVI",
+        "description": "Suivi de l'exécution des marchés"
+      },
+      {
+        "name": "GMP_FINANCIER",
+        "description": "Avances, cautions, factures et décomptes"
+      },
+      {
+        "name": "GMP_LECTEUR",
+        "description": "Consultation seule"
+      },
+      {
+        "name": "default-roles-gmp",
+        "description": "${role_default-roles}",
+        "composite": true,
+        "composites": {
+          "realm": [
+            "offline_access",
+            "uma_authorization"
+          ]
+        }
+      }
+    ]
+  },
+  "defaultRole": {
+    "name": "default-roles-gmp",
+    "description": "${role_default-roles}",
+    "composite": true
+  },
+  "clients": [
+    {
+      "clientId": "gmp-frontend",
+      "name": "GMP - application Angular",
+      "enabled": true,
+      "publicClient": true,
+      "protocol": "openid-connect",
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "redirectUris": [
+        "http://localhost:4200/*"
+      ],
+      "webOrigins": [
+        "http://localhost:4200"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:4200/*"
+      },
+      "protocolMappers": [],
+      "defaultClientScopes": [
+        "web-origins",
+        "acr",
+        "profile",
+        "roles",
+        "email",
+        "basic"
+      ],
+      "optionalClientScopes": [
+        "offline_access"
+      ]
+    },
+    {
+      "clientId": "gmp-outils-dev",
+      "name": "GMP - outils de développement (NE PAS DÉPLOYER)",
+      "enabled": true,
+      "publicClient": true,
+      "protocol": "openid-connect",
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": true,
+      "protocolMappers": [],
+      "defaultClientScopes": [
+        "web-origins",
+        "acr",
+        "profile",
+        "roles",
+        "email",
+        "basic"
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "admin.gmp",
+      "email": "admin.gmp@gmp.test",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Admin",
+      "lastName": "GMP",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Gmp!2026",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "default-roles-gmp",
+        "GMP_ADMIN"
+      ]
+    },
+    {
+      "username": "gestionnaire.ao.gmp",
+      "email": "gestionnaire.ao.gmp@gmp.test",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Gestionnaire AO",
+      "lastName": "GMP",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Gmp!2026",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "default-roles-gmp",
+        "GMP_GESTIONNAIRE_AO"
+      ]
+    },
+    {
+      "username": "commission.gmp",
+      "email": "commission.gmp@gmp.test",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Commission",
+      "lastName": "GMP",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Gmp!2026",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "default-roles-gmp",
+        "GMP_COMMISSION"
+      ]
+    },
+    {
+      "username": "gestionnaire.contrat.gmp",
+      "email": "gestionnaire.contrat.gmp@gmp.test",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Gestionnaire Contrat",
+      "lastName": "GMP",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Gmp!2026",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "default-roles-gmp",
+        "GMP_GESTIONNAIRE_CONTRAT"
+      ]
+    },
+    {
+      "username": "suivi.gmp",
+      "email": "suivi.gmp@gmp.test",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Suivi",
+      "lastName": "GMP",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Gmp!2026",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "default-roles-gmp",
+        "GMP_SUIVI"
+      ]
+    },
+    {
+      "username": "financier.gmp",
+      "email": "financier.gmp@gmp.test",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Financier",
+      "lastName": "GMP",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Gmp!2026",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "default-roles-gmp",
+        "GMP_FINANCIER"
+      ]
+    },
+    {
+      "username": "lecteur.gmp",
+      "email": "lecteur.gmp@gmp.test",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Lecteur",
+      "lastName": "GMP",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Gmp!2026",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "default-roles-gmp",
+        "GMP_LECTEUR"
+      ]
+    }
+  ]
+}

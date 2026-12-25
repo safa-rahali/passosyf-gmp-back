@@ -1,0 +1,414 @@
+/*
+ * Thème de connexion PASSOSYF (Keycloak 26.8.x, parent keycloak.v2 / PatternFly 5).
+ * Couleurs issues du logo : bleu #346393, bleus du camembert, gris #626262.
+ */
+
+@font-face { font-family: "Inter"; font-weight: 400; font-display: swap; src: url("../fonts/inter-regular.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 500; font-display: swap; src: url("../fonts/inter-medium.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 600; font-display: swap; src: url("../fonts/inter-semibold.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 700; font-display: swap; src: url("../fonts/inter-bold.woff2") format("woff2"); }
+
+:root {
+  --ps-bleu-950: #142a44;
+  --ps-bleu-900: #1d3a5c;
+  --ps-bleu-800: #24466e;
+  --ps-bleu-700: #2b5280;
+  --ps-bleu-600: #346393;
+  --ps-bleu-500: #4b7eac;
+  --ps-bleu-400: #68a3cc;
+  --ps-bleu-300: #85cded;
+  --ps-bleu-50: #eef5fb;
+  --ps-gris-700: #626262;
+  --ps-gris-500: #8a8c8e;
+  --ps-bordure: #cfd6de;
+  --ps-texte: #1f2933;
+  --ps-texte-2: #5b6670;
+
+  /* PatternFly 5 aux couleurs PASSOSYF */
+  --pf-v5-global--FontFamily--text: "Inter", system-ui, sans-serif;
+  --pf-v5-global--FontFamily--heading: "Inter", system-ui, sans-serif;
+  --pf-v5-global--primary-color--100: var(--ps-bleu-600);
+  --pf-v5-global--primary-color--200: var(--ps-bleu-800);
+  --pf-v5-global--active-color--100: var(--ps-bleu-500);
+  --pf-v5-global--link--Color: var(--ps-bleu-600);
+  --pf-v5-global--link--Color--hover: var(--ps-bleu-800);
+  --pf-v5-global--Color--100: var(--ps-texte);
+  --pf-v5-global--Color--200: var(--ps-texte-2);
+  --pf-v5-global--BorderRadius--sm: 10px;
+}
+
+/* ---------- Page ---------- */
+html.login-pf body,
+body.ps-body {
+  margin: 0;
+  background: #fff;
+  font-family: "Inter", system-ui, sans-serif;
+  color: var(--ps-texte);
+}
+
+.ps-login {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ---------- Panneau de présentation (gauche) ---------- */
+.ps-hero {
+  position: relative;
+  overflow: hidden;
+  flex: 0 0 58%;
+  display: flex;
+  flex-direction: column;
+  padding: 56px 72px;
+  background: linear-gradient(160deg, #f6f9fc 0%, #e8f1f9 55%, #dcebf7 100%);
+}
+
+.ps-hero::before,
+.ps-hero::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.ps-hero::before {
+  width: 720px;
+  height: 720px;
+  right: -260px;
+  top: -240px;
+  background: radial-gradient(circle, rgba(133, 205, 237, 0.35), rgba(133, 205, 237, 0) 70%);
+}
+
+.ps-hero::after {
+  width: 520px;
+  height: 520px;
+  left: -200px;
+  bottom: -220px;
+  background: radial-gradient(circle, rgba(75, 126, 172, 0.18), rgba(75, 126, 172, 0) 70%);
+}
+
+.ps-hero__visuel {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Logo officiel affiché tel quel : jamais au-delà de sa taille d'origine (451 px). */
+.ps-hero__logo {
+  width: 100%;
+  max-width: 451px;
+  height: auto;
+}
+
+.ps-hero__texte {
+  position: relative;
+  z-index: 1;
+}
+
+.ps-hero__texte h2 {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  color: var(--ps-bleu-900);
+}
+
+.ps-hero__texte p {
+  margin: 10px 0 0;
+  max-width: 560px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: #4a5560;
+}
+
+.ps-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ps-chips li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border: 1px solid #d3e3f1;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ps-bleu-700);
+}
+
+.ps-chips i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.ps-chip--1 { background: #315b8e; }
+.ps-chip--2 { background: #4b7eac; }
+.ps-chip--3 { background: #68a3cc; }
+.ps-chip--4 { background: #85cded; }
+
+/* ---------- Panneau du formulaire (droite) ---------- */
+.ps-panel {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 48px clamp(24px, 7vw, 110px) 96px;
+  background: #fff;
+}
+
+.ps-panel__logo {
+  display: none;
+}
+
+/* Neutralise la mise en page « carte sur fond d'image » de keycloak.v2. */
+.ps-panel .pf-v5-c-login {
+  display: block;
+  min-height: 0;
+  padding: 0;
+  background: none;
+}
+
+.ps-panel .pf-v5-c-login__container {
+  display: block;
+  width: 100%;
+  max-width: 460px;
+  margin: 0;
+  padding: 0;
+}
+
+.ps-panel .pf-v5-c-login__main {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.ps-panel .pf-v5-c-login__main-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0;
+  border-top: 0;
+}
+
+.ps-panel .pf-v5-c-login__main-body,
+.ps-panel .pf-v5-c-login__main-footer {
+  padding: 0;
+}
+
+#kc-page-title {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--ps-bleu-900);
+}
+
+.ps-subtitle {
+  margin: 8px 0 32px;
+  font-size: 15px;
+  color: var(--ps-texte-2);
+}
+
+/* Sélecteur de langue (sans cadre) */
+.ps-panel .pf-v5-c-login__main-header-utilities .pf-v5-c-form-control {
+  min-height: 0;
+  border: 0;
+  box-shadow: none;
+  font-size: 13px;
+  color: var(--ps-gris-500);
+}
+
+/* Champs : un seul cadre arrondi, sans le soulignement PatternFly */
+.ps-panel .pf-v5-c-form {
+  --pf-v5-c-form--GridGap: 22px;
+}
+
+.ps-panel .pf-v5-c-form__label-text {
+  font-size: 13px;
+  font-weight: 600;
+  color: #38424c;
+}
+
+.ps-panel .pf-v5-c-form-control::before,
+.ps-panel .pf-v5-c-form-control::after,
+.ps-panel .pf-v5-c-button.pf-m-control::after {
+  display: none;
+}
+
+.ps-panel .pf-v5-c-form-control {
+  min-height: 50px;
+  border: 1px solid var(--ps-bordure);
+  border-radius: 10px;
+  background: #fff;
+  font-size: 15px;
+}
+
+.ps-panel .pf-v5-c-form-control > input,
+.ps-panel .pf-v5-c-form-control > select {
+  min-height: 48px;
+  padding-inline: 14px;
+  outline: none;
+}
+
+.ps-panel .pf-v5-c-form-control:focus-within {
+  border-color: var(--ps-bleu-500);
+  box-shadow: 0 0 0 4px rgba(75, 126, 172, 0.15);
+}
+
+.ps-panel .pf-v5-c-form-control.pf-m-error {
+  border-color: var(--pf-v5-global--danger-color--100);
+}
+
+/* Champ mot de passe + bouton « afficher » : le cadre est porté par le groupe */
+.ps-panel .pf-v5-c-input-group {
+  border: 1px solid var(--ps-bordure);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.ps-panel .pf-v5-c-input-group:focus-within {
+  border-color: var(--ps-bleu-500);
+  box-shadow: 0 0 0 4px rgba(75, 126, 172, 0.15);
+}
+
+.ps-panel .pf-v5-c-input-group:has(.pf-m-error) {
+  border-color: var(--pf-v5-global--danger-color--100);
+}
+
+.ps-panel .pf-v5-c-input-group .pf-v5-c-form-control {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.ps-panel .pf-v5-c-input-group .pf-v5-c-button.pf-m-control {
+  border: 0;
+  background: transparent;
+  color: var(--ps-gris-500);
+}
+
+.ps-panel .pf-v5-c-check__label {
+  font-size: 14px;
+  color: #38424c;
+}
+
+/* Lien « Mot de passe oublié ? » et cases à cocher */
+.ps-panel .pf-v5-c-helper-text a,
+.ps-panel a {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.ps-panel .pf-v5-c-check__input {
+  accent-color: var(--ps-bleu-600);
+  width: 18px;
+  height: 18px;
+}
+
+/* Boutons */
+.ps-panel .pf-v5-c-button.pf-m-primary {
+  --pf-v5-c-button--m-primary--BackgroundColor: var(--ps-bleu-600);
+  --pf-v5-c-button--m-primary--hover--BackgroundColor: var(--ps-bleu-700);
+  --pf-v5-c-button--m-primary--focus--BackgroundColor: var(--ps-bleu-700);
+  --pf-v5-c-button--m-primary--active--BackgroundColor: var(--ps-bleu-800);
+  min-height: 52px;
+  border-radius: 10px;
+  background-image: linear-gradient(180deg, #3a6c9f, #2f5a88);
+  box-shadow: 0 8px 20px -8px rgba(49, 91, 142, 0.7);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.ps-panel .pf-v5-c-button.pf-m-secondary {
+  --pf-v5-c-button--m-secondary--Color: var(--ps-bleu-600);
+  --pf-v5-c-button--m-secondary--after--BorderColor: var(--ps-bleu-600);
+  border-radius: 10px;
+}
+
+/* Messages (erreur, information...) */
+.ps-panel .pf-v5-c-alert {
+  border-radius: 10px;
+}
+
+/* Encadré d'aide */
+.ps-help {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-top: 28px;
+  padding: 14px 16px;
+  border: 1px solid #d6e6f4;
+  border-radius: 10px;
+  background: var(--ps-bleu-50);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #3f4a55;
+}
+
+.ps-help svg {
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: var(--ps-bleu-600);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+/* Pied de page */
+.ps-footer {
+  position: absolute;
+  left: clamp(24px, 7vw, 110px);
+  right: clamp(24px, 7vw, 110px);
+  bottom: 34px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+  color: var(--ps-gris-500);
+}
+
+/* ---------- Écrans étroits : formulaire seul, logo au-dessus ---------- */
+@media (max-width: 960px) {
+  .ps-hero {
+    display: none;
+  }
+
+  .ps-panel {
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: 32px;
+  }
+
+  .ps-panel__logo {
+    display: block;
+    width: 100%;
+    max-width: 260px;
+    height: auto;
+    margin: 0 auto 32px;
+  }
+
+  .ps-panel .pf-v5-c-login__container {
+    margin: 0 auto;
+  }
+
+  .ps-footer {
+    position: static;
+    width: 100%;
+    max-width: 460px;
+    margin-top: 40px;
+  }
+}

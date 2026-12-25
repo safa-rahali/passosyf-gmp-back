@@ -1,0 +1,47 @@
+# PASSOSYF GMP : backend
+
+Gestion des marchés publics : API REST qui remplace l'application JSF **GMP** (appels d'offres, dépouillement, contrats, exécution, facturation, clôture).
+Le front Angular se trouve dans le dépôt `passosyf-gmp-front`.
+
+| Composant | Version |
+|---|---|
+| Java | 25 (LTS) |
+| Spring Boot | 4.1.2 |
+| Spring Modulith | 2.1.2 |
+| MySQL | 8.4 LTS |
+| Keycloak | 26.8.1 (realm dédié `gmp`) |
+| Build | Maven 3.9 (wrapper `./mvnw`) |
+
+- Audit de l'application héritée, questions et lots : [`docs/analyse-application-heritee.md`](docs/analyse-application-heritee.md)
+- Lot 0 (socle) : [`docs/lot-0-socle.md`](docs/lot-0-socle.md)
+- Recette : [`docs/deploiement-recette.md`](docs/deploiement-recette.md)
+
+**État : lot 0 incomplet.** Le socle fonctionne, mais la base de GMP n'a pas encore été fournie. `/actuator/health` répond donc `DOWN` (110 tables absentes) : c'est voulu.
+
+## Modules
+
+| Module | Périmètre | Dépendances autorisées |
+|---|---|---|
+| `shared` | Sécurité, erreurs RFC 7807, contrôle du schéma hérité, `GET /api/v1/moi` | aucune |
+
+## Démarrer en local
+
+```bash
+docker compose up -d
+```
+
+```bash
+SPRING_PROFILES_ACTIVE=dev ./mvnw spring-boot:run
+```
+
+- API : http://localhost:8080 (documentation : `/swagger-ui.html`) ; Keycloak : http://localhost:8180 ; Mailpit : http://localhost:8025.
+- Comptes fictifs, mot de passe `Gmp!2026` : `admin.gmp`, `gestionnaire.ao.gmp`, `commission.gmp`, `gestionnaire.contrat.gmp`, `suivi.gmp`, `financier.gmp`, `lecteur.gmp`.
+- Si `quay.io` est bloqué : `KEYCLOAK_IMAGE=keycloak/keycloak:26.8.1`.
+
+## Tests
+
+```bash
+./mvnw verify
+```
+
+Docker est nécessaire (MySQL 8.4 par Testcontainers).

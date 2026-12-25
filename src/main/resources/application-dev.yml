@@ -1,0 +1,13 @@
+# Profil de développement local (docker-compose.yml) : SPRING_PROFILES_ACTIVE=dev
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/gmp
+    username: ${GMP_DB_USER:gmp}
+    password: ${GMP_DB_PASSWORD:gmp-dev}
+management:
+  endpoint:
+    health:
+      show-details: always
+logging:
+  level:
+    com.xtensus.passosyf.gmp: DEBUG

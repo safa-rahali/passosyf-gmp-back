@@ -1,0 +1,49 @@
+spring:
+  application:
+    name: gmp-backend
+  datasource:
+    # Base propre à GMP, reprise de l'ancienne application (question Q2 de l'audit, à confirmer).
+    url: ${GMP_DB_URL:jdbc:mysql://localhost:3306/gmp}
+    username: ${GMP_DB_USER:}
+    password: ${GMP_DB_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      # Schéma géré par les scripts SQL versionnés (db/scripts) : Hibernate vérifie, ne modifie jamais.
+      ddl-auto: validate
+    properties:
+      hibernate:
+        # Conserve les noms hérités (appelOffreReference...) tels quels.
+        physical_naming_strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+        jdbc:
+          time_zone: UTC
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${GMP_OIDC_ISSUER:http://localhost:8180/realms/gmp}
+
+gmp:
+  # Heure locale des dates enregistrées : Tunisie par défaut.
+  fuseau-horaire: ${GMP_FUSEAU_HORAIRE:Africa/Tunis}
+  cors:
+    allowed-origins: ${GMP_CORS_ORIGINS:http://localhost:4200}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+springdoc:
+  # Documentation OpenAPI : à désactiver hors développement (GMP_API_DOCS_ENABLED=false).
+  api-docs:
+    enabled: ${GMP_API_DOCS_ENABLED:true}
+    path: /v3/api-docs
+  swagger-ui:
+    enabled: ${GMP_API_DOCS_ENABLED:true}
+    path: /swagger-ui.html

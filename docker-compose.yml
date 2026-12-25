@@ -1,0 +1,47 @@
+# Environnement de DÉVELOPPEMENT local de GMP (ne pas utiliser en recette ni en production).
+#   docker compose up -d
+# MySQL 8.4 : base vide et table de suivi des scripts, en attendant la base de référence de GMP.
+# Keycloak 26.8 : realm dédié « gmp » (utilisateurs de test, mot de passe Gmp!2026), thème PASSOSYF.
+# Mailpit : serveur SMTP de développement, http://localhost:8025.
+name: gmp
+
+services:
+  mysql:
+    image: ${MYSQL_IMAGE:-mysql:8.4}
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_0900_ai_ci"]
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root-dev}
+      MYSQL_DATABASE: gmp
+      MYSQL_USER: gmp
+      MYSQL_PASSWORD: ${GMP_DB_PASSWORD:-gmp-dev}
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./db/scripts/000_schema_version.sql:/docker-entrypoint-initdb.d/10_000_schema_version.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p${MYSQL_ROOT_PASSWORD:-root-dev}"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  keycloak:
+    image: ${KEYCLOAK_IMAGE:-quay.io/keycloak/keycloak:26.8.1}
+    command: ["start-dev", "--import-realm", "--http-port=8180"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:-admin-dev}
+    ports:
+      - "8180:8180"
+    volumes:
+      - ./keycloak/realm-gmp.json:/opt/keycloak/data/import/realm-gmp.json:ro
+      - ./keycloak/themes/passosyf:/opt/keycloak/themes/passosyf:ro
+
+  mailpit:
+    image: ${MAILPIT_IMAGE:-axllent/mailpit:v1.33.0}
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+
+volumes:
+  mysql-data:
